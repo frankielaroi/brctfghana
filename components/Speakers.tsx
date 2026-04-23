@@ -5,12 +5,14 @@ export function Speakers() {
       name: 'Hon. Haruna Iddrisu',
       title: 'Minister for Education, Republic of Ghana',
       badge: 'Keynote',
+      image: '/haruna.jpg'
     },
     {
       initials: 'SG',
       name: 'Hon. Sam George',
       title: 'Minister for Communication, Republic of Ghana',
       badge: 'Keynote',
+      image: '/sam.jpg'
     },
   ];
 
@@ -22,7 +24,11 @@ export function Speakers() {
       <div className="speakers-grid">
         {speakers.map((speaker, idx) => (
           <div key={idx} className="speaker-card">
-            <div className="speaker-avatar">{speaker.initials}</div>
+            {speaker.image ? (
+              <img src={speaker.image} alt={speaker.name} className="speaker-avatar" style={{ objectFit: 'cover' }} />
+            ) : (
+              <div className="speaker-avatar">{speaker.initials}</div>
+            )}
             <h4>{speaker.name}</h4>
             <p>{speaker.title}</p>
             <span className="speaker-badge">{speaker.badge}</span>
