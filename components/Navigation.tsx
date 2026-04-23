@@ -16,10 +16,11 @@ export function Navigation() {
         <li>
           <a href="/rules">Rules</a>
         </li>
-        
-     
+        {/* <li>
+          <a href="/gallery">Gallery</a>
+        </li> */}
         <li>
-          <a href="#gallery">Gallery</a>
+          <a href="/workshops">Workshops</a>
         </li>
         <li>
           <a href="/sponsors">Sponsors</a>
