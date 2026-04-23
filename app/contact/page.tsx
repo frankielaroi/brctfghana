@@ -15,7 +15,7 @@ export default function ContactPage() {
             <span>&gt; HACK-CODE 2026</span>
           </div>
           <h1>Get in Touch</h1>
-          <p className="page-header-subtitle">Contact BRCT</p>
+          <p className="page-header-subtitle">Contact BRCTF</p>
           <p className="page-header-description">
             Have questions? We'd love to hear from you. Reach out to our team.
           </p>

@@ -1,8 +1,8 @@
-export function WhyBRCT() {
+export function WhyBRCTF() {
   return (
     <section id="why" className="section-pad">
       <div className="container">
-        <div className="section-eyebrow">Why BRCT</div>
+        <div className="section-eyebrow">Why BRCTF</div>
         <h2 className="section-title">
           The Threat is Real.
           <br />
@@ -10,7 +10,7 @@ export function WhyBRCT() {
         </h2>
         <p className="section-lead">
           The threat of a cyberattack creates significant financial and operational risks across
-          Africa. BRCT is the platform where you validate readiness before adversaries test it for
+          Africa. BRCTF is the platform where you validate readiness before adversaries test it for
           you.
         </p>
         <div className="why-grid">

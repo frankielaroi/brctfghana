@@ -5,7 +5,7 @@ import { MatrixCanvas } from '@/components/MatrixCanvas';
 import { Navigation } from '@/components/Navigation';
 import { Hero } from '@/components/Hero';
 import { Countdown } from '@/components/Countdown';
-import { WhyBRCT } from '@/components/WhyBRCT';
+import { WhyBRCTF } from '@/components/WhyBRCTF';
 import { Competition } from '@/components/Competition';
 import { ChallengeTracks } from '@/components/ChallengeTracks';
 import { Prizes } from '@/components/Prizes';
@@ -26,7 +26,7 @@ export default function Home() {
       <Navigation />
       <Hero />
       <Countdown />
-      <WhyBRCT />
+      <WhyBRCTF />
       <Competition />
       <ChallengeTracks />
       <Prizes />

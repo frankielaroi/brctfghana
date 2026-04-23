@@ -39,7 +39,7 @@ const workshops = [
   },
   {
     title: 'Beginner CTF Bootcamp',
-    instructor: 'Team BRCT',
+    instructor: 'Team BRCTF',
     duration: 'Half Day (3 hours)',
     level: 'Beginner',
     description: 'New to CTF? Learn the basics. We will solve easy challenges together and teach you the mindset of a hacker.',

@@ -6,7 +6,7 @@ export function Preloader() {
   const [isLoading, setIsLoading] = useState(true);
   const [displayText, setDisplayText] = useState('');
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const targetText = 'WELCOME TO HACK CODE';
+  const targetText = 'HACK-CODE PRESENTS: BRCTF';
 
   useEffect(() => {
     // Draw matrix on canvas

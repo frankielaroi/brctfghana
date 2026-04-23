@@ -72,7 +72,7 @@ export default function AboutPage() {
                 to showcase their skills.
               </p>
               <p className="mb-6">
-                In 2022, BRCT (Battle Ready Cyber Training) launched the first Hack-Code competition
+                In 2022, BRCTF (Battle Ready Cyber Training) launched the first Hack-Code competition
                 in Kumasi, Ghana. What started as a regional event has grown into an international
                 gathering of security professionals, hackers, and researchers.
               </p>
