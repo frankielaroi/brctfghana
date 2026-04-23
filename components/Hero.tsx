@@ -2,7 +2,6 @@ export function Hero() {
   return (
     <section id="home">
       <div className="hero-inner">
-        <span className="hero-tag">BRCT — Battle Ready Cyber Training // 2026</span>
         <h1 className="hero-title">
           HACK<span className="accent">-</span>CODE
           <br />
