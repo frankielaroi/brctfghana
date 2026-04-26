@@ -1,44 +1,49 @@
+"use client";
+
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Image from "next/image";
 
 export default function Gallery() {
-  const galleryItems = [
+  const galleryByYear = [
     {
-      title: "Opening Ceremony",
-      src: "/images/gallery-opening-ceremony.jpg",
-      alt: "Wide stage shot with event branding, spotlight beams, and the host welcoming teams before kickoff.",
-      description: "A wide stage shot with event branding, spotlight beams, and the host welcoming teams before kickoff.",
+      year: "2023",
+      items: [
+        "/events/2023/event/C0134T01.jpg",
+        "/events/2023/event/C0147T01.jpg",
+        "/events/2023/event/C0158T01.jpg",
+        "/events/2023/event/C0204T01.jpg",
+        "/events/2023/event/IMG_7179.jpg",
+        "/events/2023/event/JAD01534.jpg",
+        "/events/2023/event/JAD01535.jpg",
+        "/events/2023/event/JAD01550.jpg",
+        "/events/2023/event/JAD01565.jpg",
+        "/events/2023/event/JAD01690.jpg",
+      ],
     },
     {
-      title: "Live Competition Floor",
-      src: "/images/gallery-live-floor.jpg",
-      alt: "Rows of participants intensely focused on laptops, with colorful terminal screens lighting the room.",
-      description: "Rows of participants intensely focused on laptops, with colorful terminal screens lighting the room.",
+      year: "2024",
+      items: [
+        "/events/2024/event/P1014143.jpg",
+        "/events/2024/event/P1014147.jpg",
+        "/events/2024/event/P1014164.jpg",
+        "/events/2024/event/P1014175.jpg",
+        "/events/2024/event/P1014165.jpg",
+        "/events/2024/event/P1014179.jpg",
+        "/events/2024/event/P1014180.jpg",
+        "/events/2024/event/P1014228.jpg",
+        "/events/2024/event/P1014266.jpg",
+        "/events/2024/event/P1014429.jpg",
+      ],
     },
     {
-      title: "Team Collaboration",
-      src: "/images/gallery-team-collaboration.jpg",
-      alt: "Close-up of teammates brainstorming on paper and whiteboards while one member codes.",
-      description: "A close-up of teammates brainstorming on paper and whiteboards while one member codes.",
-    },
-    {
-      title: "Mentor Session",
-      src: "/images/gallery-mentor-session.jpg",
-      alt: "Industry mentors guiding students at a help desk with practical exploitation and defense walkthroughs.",
-      description: "Industry mentors guiding students at a help desk, showing practical exploitation and defense tips.",
-    },
-    {
-      title: "Prize Awards",
-      src: "/images/gallery-prize-awards.jpg",
-      alt: "Winning teams lifting trophies and medals on stage while the audience applauds.",
-      description: "Winners lifting trophies and medals on stage while the audience applauds in the background.",
-    },
-    {
-      title: "Community Moment",
-      src: "/images/gallery-community-moment.jpg",
-      alt: "Post-event networking moment with participants, sponsors, and organizers taking group photos.",
-      description: "A relaxed networking scene after the event with participants, sponsors, and organizers taking photos.",
+      year: "2025",
+      items: [
+        "/events/2025/event-1.jpg",
+        "/events/2025/event-2.jpg",
+        "/events/2025/first.jpg",
+        "/events/2025/second.jpg",
+      ],
     },
   ];
 
@@ -59,35 +64,37 @@ export default function Gallery() {
           </p>
         </section>
 
-        <section className="px-8 lg:px-[60px] max-w-[1200px] mx-auto py-16">
-          {/* Image slots with copy so you know what to upload in each card */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {galleryItems.map((item) => (
-              <div 
-                key={item.title}
-                className="aspect-square bg-surface border border-border rounded-xl transition-colors duration-300 hover:border-brand-red/30 relative overflow-hidden"
-              >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent"></div>
-                <div className="absolute inset-x-0 bottom-0 z-10 p-5 text-left">
-                  <h3 className="font-display text-[18px] font-bold tracking-[-.02em] mb-2 text-white">
-                    {item.title}
-                  </h3>
-                  <p className="text-[13px] text-muted2 leading-[1.6] mb-2">{item.description}</p>
-                  <p className="font-mono text-[10px] text-muted tracking-[0.1em] uppercase">
-                    Replace src: {item.src}
-                  </p>
+        {galleryByYear.map((yearBlock) => (
+          <section key={yearBlock.year} className="px-8 lg:px-[60px] max-w-[1200px] mx-auto py-12 lg:py-16 border-t border-border/60 first:border-t-0">
+            <div className="mb-8">
+              <p className="font-mono text-[11px] font-semibold text-brand-red-light tracking-[0.2em] uppercase mb-4 flex items-center gap-3">
+                {yearBlock.year}
+                <span className="block w-8 h-[1px] bg-brand-red/50" />
+              </p>
+              <h2 className="font-display text-[clamp(30px,4vw,48px)] font-extrabold tracking-[-.03em] leading-none">
+                {yearBlock.year}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {yearBlock.items.map((src, index) => (
+                <div
+                  key={`${yearBlock.year}-${index}`}
+                  className="aspect-[4/3] bg-surface border border-border rounded-xl transition-colors duration-300 hover:border-brand-red/30 relative overflow-hidden"
+                >
+                  <Image
+                    src={src}
+                    alt={`${yearBlock.year} brCTF gallery image ${index + 1}`}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                    loading="lazy"
+                  />
                 </div>
-              </div>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+        ))}
       </main>
 
       <Footer />
