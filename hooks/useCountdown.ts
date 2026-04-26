@@ -14,18 +14,13 @@ export function useCountdown(targetDate: Date): CountdownValue {
     minutes: '00',
     seconds: '00',
   });
-  const [isClient, setIsClient] = useState(false);
+
+  const targetTime = targetDate.getTime();
 
   useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isClient) return;
-
     const updateCountdown = () => {
       const now = new Date();
-      const diff = targetDate.getTime() - now.getTime();
+      const diff = targetTime - now.getTime();
 
       if (diff <= 0) {
         setCountdown({ days: '00', hours: '00', minutes: '00', seconds: '00' });
@@ -49,7 +44,7 @@ export function useCountdown(targetDate: Date): CountdownValue {
     const interval = setInterval(updateCountdown, 100);
 
     return () => clearInterval(interval);
-  }, [targetDate.getTime(), isClient]);
+  }, [targetTime]);
 
   return countdown;
 }

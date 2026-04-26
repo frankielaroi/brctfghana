@@ -1,10 +1,26 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata } from 'next';
+import { Bricolage_Grotesque, Geist_Mono, DM_Sans } from 'next/font/google';
+import './globals.css';
+import Cursor from '@/app/cursor';
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  variable: '--font-bricolage',
+});
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+});
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-dm-sans',
+});
 
 export const metadata: Metadata = {
-  title: "Hack-Code 2026 | Where Skills Meet Challenge",
-  description:
-    "The premier cybersecurity competition for ethical hackers, developers, and security researchers. Join 500+ participants from 30+ countries. October 8–10, 2026 in Kumasi, Ghana.",
+  title: 'brCTF 2026 — The Black Star Edition',
+  description: 'Ghana’s premier 24-hour cybersecurity competition.',
 };
 
 export default function RootLayout({
@@ -13,8 +29,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={`${bricolage.variable} ${geistMono.variable} ${dmSans.variable}`}>
+      <body className="antialiased">
+        <Cursor />
+        {children}
+      </body>
     </html>
   );
 }
