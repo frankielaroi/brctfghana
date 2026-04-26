@@ -85,7 +85,7 @@ export default function Home() {
         </p>
 
         <div className="flex items-center gap-4 mb-20 opacity-0 animate-[fadeUp_0.8s_0.8s_forwards]">
-          <a href="#register" className="btn-primary">Register Your Team →</a>
+          <a href="/contact" className="btn-primary">Contact Us →</a>
           <a href="#challenges" className="btn-ghost">View Challenges</a>
         </div>
 
@@ -344,7 +344,7 @@ export default function Home() {
                 From dedicated mentorship sessions to inclusive team-building support, we believe diverse perspectives make our security community stronger. Whether you are a student, professional, or career-switcher, there is a place for you here.
               </p>
               <div className="flex items-center gap-4">
-                <a href="#register" className="btn-primary">Join the Movement →</a>
+                <a href="/contact" className="btn-primary">Join the Movement →</a>
               </div>
             </div>
           
@@ -369,12 +369,7 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Bottom label */}
-              <div className="absolute bottom-0 left-0 right-0 px-6 py-3 bg-gradient-to-t from-black/60 to-transparent">
-                <p className="font-mono text-[10px] text-muted tracking-[0.1em] uppercase">
-                  brCTF — Women in Cyber Initiative
-                </p>
-              </div>
+              
             </div>
           </div>
       

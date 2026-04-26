@@ -37,7 +37,7 @@ export default function Footer() {
             <div>
               <h4 className="font-mono text-[10px] text-muted tracking-[0.15em] uppercase mb-4">Competition</h4>
               <ul className="space-y-2.5">
-                <li><Link href="/#register" className="text-[14px] text-muted2 nav-link-hover">Register</Link></li>
+                <li><Link href="//contact" className="text-[14px] text-muted2 nav-link-hover">Contact</Link></li>
                 <li><a href="mailto:hello@brctf.gh" className="text-[14px] text-muted2 nav-link-hover">Contact Us</a></li>
                 <li><a href="mailto:sponsor@brctf.gh" className="text-[14px] text-muted2 nav-link-hover">Sponsorships</a></li>
                 <li><a href="mailto:papers@brctf.gh" className="text-[14px] text-muted2 nav-link-hover">Call for Papers</a></li>
