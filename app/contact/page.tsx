@@ -3,6 +3,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Image from "next/image";
+import Pic from "@/public/JCE_9025.jpg"
 
 export default function Contact() {
   return (
@@ -72,7 +73,7 @@ export default function Contact() {
 
             <div className="w-full aspect-[4/3] lg:aspect-auto lg:h-full bg-surface border border-border rounded-2xl relative overflow-hidden group">
               <Image
-                src="/images/contact-organizers.jpg"
+                src={Pic}
                 alt="Friendly behind-the-scenes photo of organizers assisting attendees at a help desk while others network nearby."
                 fill
                 className="object-cover"

@@ -9,6 +9,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Pic from "@/public/events/2025/event-1.jpg"
 import WomenInTech from "@/public/IMG_1610.jpg";
+import Sponsors from "@/components/sponsors";
 
 export default function Home() {
   const countdown = useCountdown(new Date("2026-10-23T09:00:00"));
@@ -376,7 +377,7 @@ export default function Home() {
       </section>  
 
 
-
+      <Sponsors />
       {/* FOOTER */}
       <Footer />
     </>
