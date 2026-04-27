@@ -63,7 +63,6 @@ export default function Sponsors() {
                             {[...SPONSORS, ...SPONSORS].map((sponsor, index) => (
                                 <a
                                     key={`${sponsor.name}-${index}`}
-                                    href={sponsor.href}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="group shrink-0 w-[220px] h-[82px] bg-black border border-border rounded-lg px-3 py-2.5 flex items-center gap-3 transition-colors duration-300 hover:border-brand-red/40"

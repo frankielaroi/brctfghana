@@ -6,9 +6,9 @@ export default function Footer() {
     <footer className="bg-surface border-t border-border px-8 lg:px-[60px] py-[48px] lg:pt-[60px] pb-[40px]">
       <div className="max-w-[1200px] mx-auto">
         <div className="flex flex-col lg:flex-row items-start justify-between mb-12 gap-10">
-          <div className="max-w-[280px]">
-            <div className="flex items-center gap-2.5 mb-6 text-white h-[42px] w-auto">
-              <Image src="/brctf-logo.png" alt="brCTF Logo" width={150} height={42} className="h-full w-auto object-contain" />
+          <div className="max-w-[360px]">
+            <div className="flex items-center gap-2.5 mb-6 text-white h-[72px] w-auto">
+              <Image src="/brctf-logo.png" alt="brCTF Logo" width={120} height={60} className="object-contain" />
             </div>
             <p className="text-[14px] text-muted leading-[1.6]">
               Break the Code: Capture the Flag. Ghana&apos;s annual 24-hour cybersecurity competition, forging the digital defenders of tomorrow since 2023.
@@ -37,10 +37,9 @@ export default function Footer() {
             <div>
               <h4 className="font-mono text-[10px] text-muted tracking-[0.15em] uppercase mb-4">Competition</h4>
               <ul className="space-y-2.5">
-                <li><Link href="//contact" className="text-[14px] text-muted2 nav-link-hover">Contact</Link></li>
-                <li><a href="mailto:hello@brctf.gh" className="text-[14px] text-muted2 nav-link-hover">Contact Us</a></li>
-                <li><a href="mailto:sponsor@brctf.gh" className="text-[14px] text-muted2 nav-link-hover">Sponsorships</a></li>
-                <li><a href="mailto:papers@brctf.gh" className="text-[14px] text-muted2 nav-link-hover">Call for Papers</a></li>
+                <li><a href="mailto:hello@brCTFghana.com" className="text-[14px] text-muted2 nav-link-hover">Contact Us</a></li>
+                <li><a href="mailto:sponsor@brCTFghana.com" className="text-[14px] text-muted2 nav-link-hover">Sponsorships</a></li>
+                <li><a href="mailto:papers@brCTFghana.com" className="text-[14px] text-muted2 nav-link-hover">Call for Papers</a></li>
               </ul>
             </div>
 
@@ -61,9 +60,19 @@ export default function Footer() {
             © 2026 brCTF. Organised by the brCTF Team. All rights reserved.
           </p>
           <div className="flex gap-4">
-            {['Twitter', 'LinkedIn', 'GitHub', 'Discord'].map(s => (
-              <a key={s} href="#" className="font-mono text-[11px] text-muted tracking-[0.05em] transition-colors duration-200 hover:text-brand-red-light cursor-none">
-                {s}
+            {[
+              { name: "Twitter", href: "https://x.com/brctf" },
+              { name: "LinkedIn", href: "https://www.linkedin.com/company/brctf/" },
+              { name: "Discord", href: "https://discord.gg/CdcXNSmcNv" },
+            ].map((s) => (
+              <a
+                key={s.name}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-[11px] text-muted tracking-[0.05em] transition-colors duration-200 hover:text-brand-red-light cursor-none"
+              >
+                {s.name}
               </a>
             ))}
           </div>

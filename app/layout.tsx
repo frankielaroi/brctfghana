@@ -19,7 +19,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'brCTF 2026 — The Black Star Edition',
+  title: 'brCTF - Where Cyber Talent Competes',
   description: 'Ghana’s premier 24-hour cybersecurity competition.',
 };
 

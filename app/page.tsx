@@ -87,7 +87,7 @@ export default function Home() {
 
         <div className="flex items-center gap-4 mb-20 opacity-0 animate-[fadeUp_0.8s_0.8s_forwards]">
           <a href="/contact" className="btn-primary">Contact Us →</a>
-          <a href="#challenges" className="btn-ghost">View Challenges</a>
+          <a href="/about" className="btn-ghost">About Us</a>
         </div>
 
         <div className="opacity-0 animate-[fadeUp_0.8s_1s_forwards]">
@@ -164,7 +164,7 @@ export default function Home() {
               Champions from each edition.
             </h2>
             <p className="text-[17px] font-light text-muted2 max-w-[640px] leading-[1.7]">
-              Winners from each year — first, second, and third place. Images are already in place under .
+              One champion team from each edition of brCTF.
             </p>
           </div>
 
@@ -174,22 +174,22 @@ export default function Home() {
                 year: "2025",
                 src: "/events/2025/first.jpg",
                 alt: "2025 brCTF first-place champions holding up their trophy.",
-                label: "1st Place",
-                note: "2025 winner.",
+                label: "Champion",
+                note: "2025 1st-place winning team.",
               },
               {
-                year: "2025",
-                src: "/events/2025/second.jpg",
-                alt: "2025 brCTF second-place team with their award.",
-                label: "2nd Place",
-                note: "2025 runner-up.",
+                year: "2024",
+                src: "/events/2024/first.jpg",
+                alt: "2024 brCTF first-place champions posing with their award.",
+                label: "Champion",
+                note: "2024 1st-place winning team.",
               },
               {
-                year: "2025",
-                src: "/events/2025/third.jpg",
-                alt: "2025 brCTF third-place team celebrating.",
-                label: "3rd Place",
-                note: "2025 third place.",
+                year: "2023",
+                src: "/events/2023/first.jpg",
+                alt: "2023 brCTF first-place champions celebrating their win.",
+                label: "Champion",
+                note: "2023 1st-place winning team.",
               },
             ].map((winner) => (
               <div key={`${winner.year}-${winner.label}`} className="bg-surface border border-border rounded-2xl overflow-hidden reveal">
@@ -210,7 +210,6 @@ export default function Home() {
                   <p className="font-mono text-[11px] text-brand-red-light tracking-[0.2em] uppercase mb-3">{winner.year}</p>
                   <p className="font-display text-[22px] font-bold tracking-[-.02em] mb-2">{winner.label}</p>
                   <p className="text-[14px] text-muted2 leading-[1.6]">{winner.note}</p>
-                  <p className="mt-4 font-mono text-[10px] text-muted tracking-[0.1em] uppercase">Replace src: {winner.src}</p>
                 </div>
               </div>
             ))}

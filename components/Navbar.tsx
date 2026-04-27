@@ -25,14 +25,17 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-[100] px-8 lg:px-[60px] h-[72px] flex items-center justify-between border-b border-transparent transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-[100] px-8 lg:px-[60px] h-[82px] flex items-center justify-between border-b border-transparent transition-all duration-300 ${
         isScrolled
           ? "bg-[#0A0A0B]/85 border-[rgba(255,255,255,0.07)] backdrop-blur-[20px]"
           : ""
       }`}
     >
-      <Link href="/" className="flex items-center no-underline text-white relative h-[42px] w-auto pt-1 cursor-none hover:opacity-80 transition-opacity">
-        <Image src="/brctf-logo.png" alt="brCTF Logo" width={200} height={100} className="h-full w-auto object-contain" priority />
+      <Link href="/" className="flex items-center gap-3 no-underline text-white relative h-[62px] w-auto pt-1 cursor-none hover:opacity-80 transition-opacity">
+        <Image src="/brctf-logo.png" alt="brCTF Logo" width={120} height={60} className=" object-contain" priority />
+        {/* <span className="hidden xl:inline font-mono text-[11px] tracking-[0.09em] uppercase text-muted2">
+          brCTF - Where Cyber Talent Competes
+        </span> */}
       </Link>
 
       <ul className="hidden lg:flex items-center gap-9 list-none">
@@ -49,7 +52,7 @@ export default function Navbar() {
       </ul>
 
       <Link
-        href="//contact"
+        href="/contact"
         className="hidden lg:inline-flex font-mono text-[12px] font-semibold text-white bg-brand-red px-5 py-2.5 rounded-md no-underline tracking-[0.05em] transition-all duration-200 cursor-none hover:bg-[#a50d25] hover:-translate-y-[1px]"
       >
         Contact →
@@ -65,7 +68,7 @@ export default function Navbar() {
       </div>
 
       {isMobileMenuOpen && (
-        <ul className="absolute top-[72px] left-0 right-0 bg-surface px-8 py-6 border-b border-[rgba(255,255,255,0.07)] flex flex-col gap-5 lg:hidden shadow-xl z-[99]">
+        <ul className="absolute top-[82px] left-0 right-0 bg-surface px-8 py-6 border-b border-[rgba(255,255,255,0.07)] flex flex-col gap-5 lg:hidden shadow-xl z-[99]">
           {navLinks.map((link) => (
             <li key={link.name}>
               <Link
