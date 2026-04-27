@@ -4,10 +4,10 @@ import Image from "next/image";
 
 
 const SPONSORS = [
-    { name: "CSA", logoSrc: "/Logos/CSALOGO-03.PNG", href: "#" },
+    { name: "CSA", logoSrc: "/Logos/CSA LOGO 2 text .png", href: "#" },
     { name: "Darko Institute", logoSrc: "/Logos/Darko Institute Logo - _Original Colors.png", href: "#" },
     { name: "Deloitte", logoSrc: "/Deloitte Black-Logo.PNG", href: "#" },
-    { name: "Direct Warranty", logoSrc: "/DirectWarranty.JPG", href: "#" },
+    { name: "Direct Warranty", logoSrc: "/DirectWarranty.jpg", href: "#" },
     { name: "Data Systems", logoSrc: "/Logos/DSG LOGO.png", href: "#" },
     { name: "Kweku Tech", logoSrc: "/Logos/KwekuTech-logo-primary.png", href: "#" },
     { name: "OOSec", logoSrc: "/Logos/OOSEC-LOGO-TRANSPARENT-DARK (1).png", href: "#" },
