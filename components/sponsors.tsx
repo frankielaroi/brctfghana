@@ -6,7 +6,7 @@ import Image from "next/image";
 const SPONSORS = [
     { name: "CSA", logoSrc: "/Logos/CSA LOGO 2 text .png", href: "#" },
     { name: "Darko Institute", logoSrc: "/Logos/Darko Institute Logo - _Original Colors.png", href: "#" },
-    { name: "Deloitte", logoSrc: "/Deloitte Black-Logo.PNG", href: "#" },
+    { name: "Deloitte", logoSrc: "https://vmduewscwfejlkfouqhn.supabase.co/storage/v1/object/public/testing/Deloitte.png", href: "#" },
     { name: "Direct Warranty", logoSrc: "/DirectWarranty.jpg", href: "#" },
     { name: "Data Systems", logoSrc: "/Logos/DSG LOGO.png", href: "#" },
     { name: "Kweku Tech", logoSrc: "/Logos/KwekuTech-logo-primary.png", href: "#" },
