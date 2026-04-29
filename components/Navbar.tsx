@@ -20,6 +20,7 @@ export default function Navbar() {
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
     { name: "Gallery", href: "/gallery" },
+    { name: "Previous Champions", href: "/previous-champions" },
     { name: "Contact Us", href: "/contact" },
   ];
 

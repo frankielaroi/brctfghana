@@ -71,8 +71,7 @@ export default function Home() {
         </div>
 
         <h1 className="font-display text-[clamp(44px,8vw,96px)] lg:text-[clamp(56px,8vw,96px)] font-extrabold leading-[0.95] tracking-[-.04em] mb-6 max-w-[900px] opacity-0 animate-[fadeUp_0.8s_0.4s_forwards]">
-          Break<br />
-          the <span className="text-brand-red">Code.</span><br />
+          Break The <span className="text-brand-red">Code.</span><br />
           <span className="text-muted">Capture</span> the Flag.
         </h1>
 
@@ -142,6 +141,7 @@ export default function Home() {
               objectFit="true"
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 1200px"
+              loading="lazy"
               priority={false}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent"></div>
@@ -155,17 +155,24 @@ export default function Home() {
 
       <section className="px-8 lg:px-[60px] py-16 lg:py-24 bg-black">
         <div className="max-w-[1200px] mx-auto">
-          <div className="reveal mb-10 lg:mb-14">
-            <p className="font-mono text-[11px] text-brand-red-light tracking-[0.2em] uppercase mb-4 flex items-center gap-3">
+          <div className="reveal mb-10 lg:mb-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+            <div>
+              <p className="font-mono text-[11px] text-brand-red-light tracking-[0.2em] uppercase mb-4 flex items-center gap-3">
               Previous Winners
               <span className="block w-8 h-[1px] bg-brand-red/50"></span>
-            </p>
-            <h2 className="font-display text-[clamp(36px,5vw,60px)] font-extrabold tracking-[-.03em] leading-none mb-5">
-              Champions from each edition.
-            </h2>
-            <p className="text-[17px] font-light text-muted2 max-w-[640px] leading-[1.7]">
-              One champion team from each edition of brCTF.
-            </p>
+              </p>
+              <h2 className="font-display text-[clamp(36px,5vw,60px)] font-extrabold tracking-[-.03em] leading-none mb-5">
+                Champions from each edition.
+              </h2>
+              <p className="text-[17px] font-light text-muted2 max-w-[640px] leading-[1.7]">
+                Celebrating the first-place teams who earned their place in the
+                brCTF hall of fame.
+              </p>
+            </div>
+
+            <a href="/previous-champions" className="btn-ghost self-start lg:self-auto">
+              See Full Champions List →
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -175,24 +182,30 @@ export default function Home() {
                 src: "/events/2025/first.jpg",
                 alt: "2025 brCTF first-place champions holding up their trophy.",
                 label: "Champion",
-                note: "2025 1st-place winning team.",
+                note: "2025 first-place winning team.",
+                name: "REBIRTH",
               },
               {
                 year: "2024",
                 src: "/events/2024/first.jpg",
                 alt: "2024 brCTF first-place champions posing with their award.",
                 label: "Champion",
-                note: "2024 1st-place winning team.",
+                note: "2024 first-place winning team.",
+                name: "sh3ll_sh0ck3rs",
               },
               {
                 year: "2023",
                 src: "/events/2023/first.jpg",
                 alt: "2023 brCTF first-place champions celebrating their win.",
                 label: "Champion",
-                note: "2023 1st-place winning team.",
+                note: "2023 first-place winning team.",
+                name: "MidKnyt",
               },
             ].map((winner) => (
-              <div key={`${winner.year}-${winner.label}`} className="bg-surface border border-border rounded-2xl overflow-hidden reveal">
+              <div
+                key={`${winner.year}-${winner.label}`}
+                className="bg-surface border border-border rounded-2xl overflow-hidden reveal transition-all duration-300 hover:border-brand-red/30 hover:-translate-y-1"
+              >
                 <div className="relative aspect-[4/3]">
                   <Image
                     src={winner.src}
@@ -200,15 +213,29 @@ export default function Home() {
                     fill
                     className="object-cover"
                     sizes="(max-width: 768px) 100vw, 33vw"
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                  <div className="absolute top-4 left-4 inline-flex items-center rounded-full bg-black/65 px-3 py-1 font-mono text-[10px] tracking-[0.12em] uppercase text-white">
+
+                  <div className="absolute top-4 left-4 inline-flex items-center rounded-full bg-black/70 px-3 py-1 font-mono text-[10px] tracking-[0.12em] uppercase text-white">
                     {winner.label}
                   </div>
+
+                  <div className="absolute bottom-4 left-4 inline-flex items-center rounded-full bg-brand-red/85 px-3 py-1 font-mono text-[10px] tracking-[0.12em] uppercase text-white">
+                    {winner.year}
+                  </div>
                 </div>
+
                 <div className="p-6">
-                  <p className="font-mono text-[11px] text-brand-red-light tracking-[0.2em] uppercase mb-3">{winner.year}</p>
-                  <p className="font-display text-[22px] font-bold tracking-[-.02em] mb-2">{winner.label}</p>
+                  <p className="font-mono text-[11px] text-brand-red-light tracking-[0.2em] uppercase mb-3">
+                    {winner.year}
+                  </p>
+                  <p className="font-display text-[22px] font-bold tracking-[-.02em] mb-1">
+                    {winner.label}
+                  </p>
+                  <p className="font-display text-[30px] font-extrabold tracking-[-.02em] leading-none mb-3 text-white">
+                    {winner.name}
+                  </p>
                   <p className="text-[14px] text-muted2 leading-[1.6]">{winner.note}</p>
                 </div>
               </div>
@@ -362,6 +389,7 @@ export default function Home() {
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
+                  loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6">
