@@ -1,0 +1,15 @@
+import type { MetadataRoute } from "next";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.brctfghana.com" || "https://brctf.vercel.app";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const routes = ["", "/about", "/gallery", "/previous-champions", "/contact"];
+  const lastModified = new Date();
+
+  return routes.map((route) => ({
+    url: `${siteUrl}${route}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: route === "" ? 1 : 0.7,
+  }));
+}
