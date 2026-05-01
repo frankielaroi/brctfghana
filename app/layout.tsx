@@ -5,7 +5,7 @@ import Cursor from '@/app/cursor';
 import { BrCTFSchema } from '@/app/schema';
 import { Analytics } from "@vercel/analytics/next"
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.brctf.com' || "https://brctf.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.brctfghana.com' || "https://brctf.vercel.app";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],

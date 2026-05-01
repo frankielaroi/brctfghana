@@ -94,7 +94,7 @@ Check weekly for:
 Before deployment, ensure your `.env.local` includes:
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://www.brctf.com
+NEXT_PUBLIC_SITE_URL=https://www.brctfghana.com
 ```
 
 This should point to your **actual domain**, not vercel.app
