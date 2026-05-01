@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.brctfghana.com" || "https://brctf.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.brctf.com" || "https://brctf.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ["", "/about", "/gallery", "/previous-champions", "/contact"];
@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: `${siteUrl}${route}`,
     lastModified,
-    changeFrequency: "weekly",
-    priority: route === "" ? 1 : 0.7,
+    changeFrequency: "weekly" as const,
+    priority: route === "" ? 1 : 0.8,
   }));
 }

@@ -1,30 +1,19 @@
-"use client";
-
-import { useEffect } from "react";
+import type { Metadata } from 'next';
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AboutClient from "@/components/AboutClient";
 
 // HERO IMAGE
 import Pic from "@/public/events/2025/IMG_1259.jpg";
 
+export const metadata: Metadata = {
+  title: 'About brCTF | Ghana\'s Premier Cybersecurity Competition',
+  description: 'Learn about brCTF, Ghana\'s premier 24-hour cybersecurity competition. Discover our mission to forge digital defenders and build Ghana\'s cyber future.',
+  keywords: 'about brCTF, cybersecurity mission, Ghana CTF, cyber talent, ethical hacking education',
+};
+
 export default function AboutUs() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-    );
-
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <>
@@ -69,8 +58,10 @@ export default function AboutUs() {
           </div>
         </section>
 
+        <AboutClient />
+
         {/* MISSION SECTION */}
-        <section className="px-8 lg:px-[60px] py-[80px] bg-surface border-t border-border">
+        <section className="px-8 lg:px-[60px] py-[80px] bg-surface border-t border-border" suppressHydrationWarning>
           <div className="max-w-[1200px] mx-auto">
             <div className="reveal mb-12">
               <p className="font-mono text-[11px] text-brand-red-light tracking-[0.2em] uppercase mb-4 flex items-center gap-3">

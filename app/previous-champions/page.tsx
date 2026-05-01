@@ -1,8 +1,13 @@
-"use client";
-
+import type { Metadata } from 'next';
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: 'Previous Champions | brCTF Capture The Flag Winners',
+  description: 'Meet the champions of brCTF. See the winning teams from previous cybersecurity competitions in Ghana. Celebrate the cyber talent that captured the flag.',
+  keywords: 'brCTF champions, CTF winners, cybersecurity competition winners, Ghana cyber talent',
+};
 
 export default function PreviousChampions() {
   const championsByYear = [
