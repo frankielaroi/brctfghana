@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Geist_Mono, DM_Sans, Inter } from 'next/font/googl
 import './globals.css';
 import Cursor from '@/app/cursor';
 import { BrCTFSchema } from '@/app/schema';
+import { Analytics } from "@vercel/analytics/next"
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.brctf.com' || "https://brctf.vercel.app";
 
@@ -101,6 +102,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <Cursor />
+        <Analytics />
         {children}
       </body>
     </html>
