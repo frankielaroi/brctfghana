@@ -33,6 +33,11 @@ export const metadata: Metadata = {
     default: 'brCTF - Ghana\'s Premier 24-Hour Cybersecurity Competition',
     template: '%s | brCTF',
   },
+  icons: {
+    icon: '/brctf-logo.png',
+    shortcut: '/brctf-logo.png',
+    apple: '/brctf-logo.png',
+  },
   description: 'Break the code and capture the flag. Join Ghana\'s premier 24-hour cybersecurity competition. brCTF 2026 - where cyber talent competes. October 23-25, 2026 in Accra.',
   applicationName: 'brCTF',
   keywords: [

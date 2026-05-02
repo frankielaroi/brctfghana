@@ -133,7 +133,7 @@ export default function PreviousChampions() {
                           {winner.title}
                         </p>
                         <p className="font-mono text-[11px] tracking-[0.16em] uppercase text-brand-red-light">
-                          {winner.team}
+                          {winner.team} {winner.title === "First Place" ? "🥇" : winner.title === "Second Place" ? "🥈" : "🥉"}
                         </p>
                       </div>
                     </div>

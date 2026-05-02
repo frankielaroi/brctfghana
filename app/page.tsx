@@ -15,7 +15,7 @@ export default function Home() {
   const countdown = useCountdown(new Date("2026-10-23T09:00:00"));
 
   const [heroTyping, setHeroTyping] = useState("");
-  const heroSubtitle = "Ghana's premier 24-hour cybersecurity competition.";
+  const heroSubtitle = "Ghana's Cybersecurity Battleground — From Foothold to Root, Attack to Defense";
 
   useEffect(() => {
     let i = 0;
@@ -151,6 +151,58 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* WOMEN IN CYBER */}
+      {/* WOMEN IN CYBER */}
+      <section id="women-in-cyber" className="py-[80px] lg:py-[120px] px-8 lg:px-[60px]">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="reveal">
+              <p className="font-mono text-[11px] text-brand-red-light tracking-[0.2em] uppercase mb-4 flex items-center gap-3">
+                Diversity & Inclusion
+                <span className="block w-8 h-[1px] bg-brand-red/50"></span>
+              </p>
+              <h2 className="font-display text-[clamp(36px,5vw,60px)] font-extrabold tracking-[-.03em] leading-none mb-5">
+                Women in Cyber.
+              </h2>
+              <p className="text-[17px] font-light text-muted2 max-w-[560px] leading-[1.7] mb-6">
+                brCTF is committed to closing the gender gap in cybersecurity. We actively create space for women to compete, lead, and mentor the next generation of Ghana&apos;s digital defenders.
+              </p>
+              <p className="text-[15px] text-muted2 leading-[1.65] mb-8">
+                From dedicated mentorship sessions to inclusive team-building support, we believe diverse perspectives make our security community stronger. Whether you are a student, professional, or career-switcher, there is a place for you here.
+              </p>
+              <div className="flex items-center gap-4">
+                <a href="/contact" className="btn-primary">Join the Movement →</a>
+              </div>
+            </div>
+          
+
+            
+              
+              
+              
+
+              {/* Stats */}
+              <div className="reveal reveal-delay-1 relative aspect-[4/3] rounded-2xl overflow-hidden border border-border bg-surface">
+                <Image
+                  src={WomenInTech}
+                  alt="Women participants collaborating at brCTF 2025."
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <div className="absolute bottom-6 left-6">
+                  <p className="font-mono text-[10px] text-muted tracking-[0.1em] uppercase">brCTF 2025</p>
+                </div>
+              </div>
+
+              
+            </div>
+          </div>
+      
       </section>
 
       <section className="px-8 lg:px-[60px] py-16 lg:py-24 bg-black">
@@ -350,59 +402,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* WOMEN IN CYBER */ }
-      {/* WOMEN IN CYBER */}
-      <section id="women-in-cyber" className="py-[80px] lg:py-[120px] px-8 lg:px-[60px]">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="reveal">
-              <p className="font-mono text-[11px] text-brand-red-light tracking-[0.2em] uppercase mb-4 flex items-center gap-3">
-                Diversity & Inclusion
-                <span className="block w-8 h-[1px] bg-brand-red/50"></span>
-              </p>
-              <h2 className="font-display text-[clamp(36px,5vw,60px)] font-extrabold tracking-[-.03em] leading-none mb-5">
-                Women in Cyber.
-              </h2>
-              <p className="text-[17px] font-light text-muted2 max-w-[560px] leading-[1.7] mb-6">
-                brCTF is committed to closing the gender gap in cybersecurity. We actively create space for women to compete, lead, and mentor the next generation of Ghana&apos;s digital defenders.
-              </p>
-              <p className="text-[15px] text-muted2 leading-[1.65] mb-8">
-                From dedicated mentorship sessions to inclusive team-building support, we believe diverse perspectives make our security community stronger. Whether you are a student, professional, or career-switcher, there is a place for you here.
-              </p>
-              <div className="flex items-center gap-4">
-                <a href="/contact" className="btn-primary">Join the Movement →</a>
-              </div>
-            </div>
-          
-
-            
-              
-              
-              
-
-              {/* Stats */}
-              <div className="reveal reveal-delay-1 relative aspect-[4/3] rounded-2xl overflow-hidden border border-border bg-surface">
-                <Image
-                  src={WomenInTech}
-                  alt="Women participants collaborating at brCTF 2025."
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                <div className="absolute bottom-6 left-6">
-                  <p className="font-mono text-[10px] text-muted tracking-[0.1em] uppercase">brCTF 2025</p>
-                </div>
-              </div>
-
-              
-            </div>
-          </div>
-      
-      </section>  
-
 
       <Sponsors />
       {/* FOOTER */}
