@@ -37,9 +37,9 @@
 ### Step 1: Submit to Google (15 minutes)
 ```
 1. Go to: https://search.google.com/search-console
-2. Add property: www.brctf.com
+2. Add property: www.brctfghana.com
 3. Verify ownership (Domain or HTML file)
-4. Submit sitemap: www.brctf.com/sitemap.xml
+4. Submit sitemap: www.brctfghana.com/sitemap.xml
 5. Request indexing for homepage
 ```
 
@@ -51,7 +51,7 @@
 4. Fill in brCTF 2026 details
    - Date: October 23-25, 2026
    - Location: Accra, Ghana
-   - URL: https://www.brctf.com
+   - URL: https://www.brctfghana.com
    - Format: Attack-Defense or Jeopardy
 ```
 

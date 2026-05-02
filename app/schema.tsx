@@ -5,10 +5,10 @@ export function BrCTFSchema() {
     '@graph': [
       {
         '@type': 'Event',
-        '@id': 'https://www.brctf.com/#event',
+        '@id': 'https://www.brctfghana.com/#event',
         name: 'brCTF - 4th Annual Capture The Flag Competition',
         description: "Ghana's premier 24-hour cybersecurity competition where cyber talent competes to break the code and capture the flag.",
-        image: 'https://www.brctf.com/og-image.jpg',
+        image: 'https://www.brctfghana.com/og-image.jpg',
         startDate: '2026-10-23T09:00:00Z',
         endDate: '2026-10-25T09:00:00Z',
         eventStatus: 'https://schema.org/EventScheduled',
@@ -27,16 +27,16 @@ export function BrCTFSchema() {
         organizer: {
           '@type': 'Organization',
           name: 'brCTF',
-          url: 'https://www.brctf.com',
+          url: 'https://www.brctfghana.com',
         },
         keywords: 'brCTF, CTF Ghana, cybersecurity competition, capture the flag, ethical hacking',
       },
       {
         '@type': 'Organization',
-        '@id': 'https://www.brctf.com/#organization',
+        '@id': 'https://www.brctfghana.com/#organization',
         name: 'brCTF',
-        url: 'https://www.brctf.com',
-        logo: 'https://www.brctf.com/logo.png',
+        url: 'https://www.brctfghana.com',
+        logo: 'https://www.brctfghana.com/logo.png',
         description: "Ghana's premier 24-hour cybersecurity competition",
         sameAs: [
           'https://twitter.com/brctfgh',
@@ -50,15 +50,15 @@ export function BrCTFSchema() {
       },
       {
         '@type': 'WebSite',
-        '@id': 'https://www.brctf.com/#website',
-        url: 'https://www.brctf.com',
+        '@id': 'https://www.brctfghana.com/#website',
+        url: 'https://www.brctfghana.com',
         name: 'brCTF',
         description: "Ghana's premier 24-hour cybersecurity competition",
         potentialAction: {
           '@type': 'SearchAction',
           target: {
             '@type': 'EntryPoint',
-            urlTemplate: 'https://www.brctf.com/search?q={search_term_string}',
+            urlTemplate: 'https://www.brctfghana.com/search?q={search_term_string}',
           },
           query_input: 'required name=search_term_string',
         },
