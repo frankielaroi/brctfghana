@@ -50,7 +50,7 @@ export default function Sponsors() {
                             Backed by the<br />
                             <span className="text-brand-red">best.</span>
                         </h2>
-                        <a href="mailto:sponsors@brctfghana.com" className="btn-ghost self-start sm:self-auto shrink-0">
+                        <a href="mailto:info@brctfghana.com" className="btn-ghost self-start sm:self-auto shrink-0">
                             Become a Sponsor →
                         </a>
                     </div>

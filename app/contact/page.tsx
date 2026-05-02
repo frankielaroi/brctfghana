@@ -63,7 +63,7 @@ export default function Contact() {
               <p className="text-[14px] text-muted2 leading-[1.6]">
                 Questions about the CTF timeline, rules, or platforms.
               </p>
-              <a href="mailto:hello@brCTFghana.com" className="font-mono text-[12px] text-brand-red hover:text-white transition-colors duration-200 mt-2">hello@brCTFghana.com</a>
+              <a href="mailto:info@brctfghana.com" className="font-mono text-[12px] text-brand-red hover:text-white transition-colors duration-200 mt-2">info@brctfghana.com</a>
             </div>
 
             <div className="p-8 bg-surface border border-border rounded-xl flex flex-col gap-4">
@@ -71,7 +71,7 @@ export default function Contact() {
               <p className="text-[14px] text-muted2 leading-[1.6]">
                 Partner with us to support the ecosystem and hire top talent.
               </p>
-              <a href="mailto:sponsor@brCTFghana.com" className="font-mono text-[12px] text-brand-red hover:text-white transition-colors duration-200 mt-2">sponsor@brCTFghana.com</a>
+              <a href="mailto:info@brctfghana.com" className="font-mono text-[12px] text-brand-red hover:text-white transition-colors duration-200 mt-2">info@brctfghana.com</a>
             </div>
 
             <div className="p-8 bg-surface border border-border rounded-xl flex flex-col gap-4">
@@ -79,7 +79,7 @@ export default function Contact() {
               <p className="text-[14px] text-muted2 leading-[1.6]">
                 Submit your research and run technical workshops at the event.
               </p>
-              <a href="mailto:papers@brCTFghana.com" className="font-mono text-[12px] text-brand-red hover:text-white transition-colors duration-200 mt-2">papers@brCTFghana.com</a>
+              <a href="mailto:info@brctfghana.com" className="font-mono text-[12px] text-brand-red hover:text-white transition-colors duration-200 mt-2">info@brctfghana.com</a>
             </div>
           </div>
         </section>
