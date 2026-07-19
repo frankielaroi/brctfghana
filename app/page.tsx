@@ -12,7 +12,7 @@ import WomenInTech from "@/public/IMG_1610.jpg";
 import Sponsors from "@/components/sponsors";
 
 export default function Home() {
-  const countdown = useCountdown(new Date("2026-10-23T09:00:00"));
+  const countdown = useCountdown(new Date("2026-10-22T09:00:00"));
 
   const [heroTyping, setHeroTyping] = useState("");
   const heroSubtitle = "Ghana's Cybersecurity Battleground — From Foothold to Root, Attack to Defense";
@@ -63,7 +63,7 @@ export default function Home() {
         <div className="hero-glow"></div>
 
         <div className="font-mono text-[11px] font-semibold text-brand-red-light tracking-[0.2em] uppercase mb-7 opacity-0 animate-[fadeUp_0.8s_0.2s_forwards]">
-          23 – 25 Oct 2026
+          22 – 24 Oct 2026
           <span className="text-muted mx-2">·</span>
           Kobi&apos;s Event Centre, Accra
           <span className="text-muted mx-2">·</span>
@@ -321,7 +321,7 @@ export default function Home() {
         </div>
         <div className="flex-1 flex flex-col items-center justify-center p-9 sm:py-9 sm:px-5 border-b sm:border-b-0 sm:border-r border-border relative overflow-hidden group reveal reveal-delay-3">
           <span className="font-display text-[40px] font-extrabold tracking-[-.03em] leading-none mb-1.5">
-            Oct <span className="text-brand-red">23</span>
+            Oct <span className="text-brand-red">22</span>
           </span>
           <span className="font-mono text-[10px] text-muted tracking-[0.12em] uppercase mt-1.5">Competition Date</span>
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-brand-red transition-all duration-400 group-hover:w-[60%]"></div>
