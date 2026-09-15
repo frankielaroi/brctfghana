@@ -89,6 +89,32 @@ export default function Home() {
           <a href="/about" className="btn-ghost">About Us</a>
         </div>
 
+        <div className="max-w-[640px] mb-12 opacity-0 animate-[fadeUp_0.8s_0.9s_forwards]">
+          <h2 className="font-display text-[clamp(24px,3.5vw,34px)] font-extrabold tracking-[-.02em] leading-[1.15] mb-4">
+            THE TIME IS NOW.
+          </h2>
+          <p className="text-[16px] font-light text-muted2 leading-[1.7] mb-1">
+            The challenge is live. The battlefield is set. Your team is waiting.
+          </p>
+          <p className="text-[16px] font-light text-muted2 leading-[1.7] mb-4">
+            Whether you&apos;re ready to attack, defend, break codes, or prove your skills, BrCTF is calling.
+          </p>
+          <p className="font-mono text-[12px] text-brand-red-light tracking-[0.12em] uppercase mb-4">
+            Qualifiers: 1&ndash;4 October 2026
+          </p>
+          <p className="text-[16px] font-light text-muted2 leading-[1.7] mb-6">
+            Build your team. Sharpen your skills. Step into the challenge.
+          </p>
+          <a
+            href="https://brctf.africa/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary inline-flex items-center"
+          >
+            Register Now →
+          </a>
+        </div>
+
         <div className="opacity-0 animate-[fadeUp_0.8s_1s_forwards]">
           <p className="font-mono text-[10px] text-muted tracking-[0.15em] uppercase mb-3">
             Time until competition begins
