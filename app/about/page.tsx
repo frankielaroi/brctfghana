@@ -20,42 +20,72 @@ export default function AboutUs() {
     <>
       <Navbar />
 
-      <main className="min-h-screen pt-[140px] pb-[80px]">
+      <main className="min-h-screen pb-[80px]">
         {/* HERO */}
-        <section className="px-8 lg:px-[60px] max-w-[1200px] mx-auto min-h-[50vh] flex flex-col justify-center relative overflow-hidden mb-16">
-          <div className="hero-glow"></div>
+        <section className="relative min-h-[86vh] lg:min-h-[660px] flex items-center overflow-hidden mb-16">
+          {/* Background photo */}
+          <Image
+            src={Pic}
+            alt="brCTF competitors at the 2025 competition in Accra"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[68%_center]"
+            placeholder="blur"
+          />
 
-          <div className="font-mono text-[11px] font-semibold text-brand-red-light tracking-[0.2em] uppercase mb-7 opacity-0 animate-[fadeUp_0.8s_0.2s_forwards]">
-            About brCTF
-            <span className="text-muted mx-2">·</span>
-            Building Ghana&apos;s Cyber Future
-          </div>
+          {/* Brand overlay stack: darken, fade left for legibility, red tint, blend into page */}
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[linear-gradient(90deg,#0A0A0B_0%,rgba(10,10,11,0.94)_34%,rgba(10,10,11,0.62)_62%,rgba(10,10,11,0.3)_100%)]"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_12%_30%,rgba(200,16,46,0.22)_0%,transparent_70%)]"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-black/40 lg:bg-black/15"
+          />
+          {/* On narrow screens the text stacks over the subject, so scrim vertically instead */}
+          <div
+            aria-hidden
+            className="absolute inset-0 lg:hidden bg-[linear-gradient(180deg,rgba(10,10,11,0.8)_0%,rgba(10,10,11,0.55)_45%,rgba(10,10,11,0.9)_100%)]"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[linear-gradient(to_top,#0A0A0B_0%,rgba(10,10,11,0.35)_18%,transparent_45%)]"
+          />
 
-          <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
-            <div className="flex-1">
-              <h1 className="font-display text-[clamp(44px,8vw,80px)] font-extrabold leading-[0.95] tracking-[-.04em] mb-6 opacity-0 animate-[fadeUp_0.8s_0.4s_forwards]">
-                Forging the digital{" "}
-                <span className="text-brand-red">defenders</span> of tomorrow.
-              </h1>
-
-              <p className="text-[18px] font-light text-muted2 max-w-[640px] leading-[1.6] mb-6 opacity-0 animate-[fadeUp_0.8s_0.6s_forwards]">
-                brCTF (Break the Code CTF) is a Ghana-based cybersecurity competition focused on developing practical, real-world security skills and strengthening the country's growing cyber ecosystem.
-              </p>
-
-              <p className="text-[16px] font-light text-muted2 max-w-[640px] leading-[1.6] mb-12 opacity-0 animate-[fadeUp_0.8s_0.6s_forwards]">
-                It was created to address a clear gap between theoretical cybersecurity education and the hands-on skills required in real-world environments. Since its inception, brCTF has grown into a recognized platform for identifying and developing cybersecurity talent, while encouraging continuous learning and collaboration within the industry.
-              </p>
+          {/* Content */}
+          <div className="relative z-10 w-full max-w-[1200px] mx-auto px-8 lg:px-[60px] pt-[150px] pb-[70px]">
+            <div className="font-mono text-[11px] font-semibold text-brand-red-light tracking-[0.2em] uppercase mb-7 opacity-0 animate-[fadeUp_0.8s_0.2s_forwards]">
+              About brCTF
+              <span className="text-muted2 mx-2">&mdash;</span>
+              Building Ghana&apos;s Cyber Future
             </div>
 
-            <div className="flex-1 w-full aspect-video bg-surface border border-border rounded-2xl relative overflow-hidden opacity-0 animate-[fadeUp_0.8s_0.8s_forwards]">
-              <Image
-                src={Pic}
-                alt="CTF event"
-                fill
-                className="object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+            <h1 className="font-display text-[clamp(44px,8vw,80px)] font-extrabold leading-[0.95] tracking-[-.04em] mb-7 max-w-[640px] opacity-0 animate-[fadeUp_0.8s_0.4s_forwards]">
+              Forging the digital{" "}
+              <span className="text-brand-red">defenders</span> of tomorrow.
+            </h1>
+
+            <p className="text-[18px] font-light text-muted2 max-w-[560px] leading-[1.6] mb-9 opacity-0 animate-[fadeUp_0.8s_0.6s_forwards]">
+              brCTF (Break the Code CTF) is Ghana&apos;s premier 24-hour cybersecurity competition, focused on developing practical, real-world security skills and strengthening the country&apos;s growing cyber ecosystem.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 opacity-0 animate-[fadeUp_0.8s_0.8s_forwards]">
+              <a
+                href="https://brctf.africa/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                Register your team
+              </a>
+              <a href="#origin-story" className="btn-ghost">
+                Read our story
+              </a>
             </div>
           </div>
         </section>
@@ -82,12 +112,16 @@ export default function AboutUs() {
               <p className="text-[17px] font-light text-muted2 leading-[1.7]">
                 brCTF was established to help close this gap by providing an environment where participants can apply their knowledge, solve realistic challenges, and develop the critical thinking skills required in modern cybersecurity roles.
               </p>
+
+              <p className="text-[17px] font-light text-muted2 leading-[1.7] mt-5">
+                Since its inception, brCTF has grown into a recognized platform for identifying and developing cybersecurity talent, while encouraging continuous learning and collaboration within the industry.
+              </p>
             </div>
           </div>
         </section>
 
         {/* ORIGIN STORY */}
-        <section className="px-8 lg:px-[60px] py-[80px] bg-surface border-t border-border">
+        <section id="origin-story" className="px-8 lg:px-[60px] py-[80px] bg-surface border-t border-border scroll-mt-[82px]">
           <div className="max-w-[1200px] mx-auto">
             <div className="reveal mb-12">
               <p className="font-mono text-[11px] text-brand-red-light tracking-[0.2em] uppercase mb-4 flex items-center gap-3">

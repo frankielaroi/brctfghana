@@ -1,14 +1,27 @@
 // Schema.tsx - SEO JSON-LD Structured Data
+const SITE = 'https://www.brctfghana.com';
+
+function JsonLd({ schema }: { schema: object }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      suppressHydrationWarning
+    />
+  );
+}
+
+// Sitewide: the event and the organisation behind it.
 export function BrCTFSchema() {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Event',
-        '@id': 'https://www.brctfghana.com/#event',
+        '@id': `${SITE}/#event`,
         name: 'brCTF - 4th Annual Capture The Flag Competition',
         description: "Ghana's premier 24-hour cybersecurity competition where cyber talent competes to break the code and capture the flag.",
-        image: 'https://www.brctfghana.com/og-image.jpg',
+        image: `${SITE}/og-image.jpg`,
         startDate: '2026-10-23T09:00:00Z',
         endDate: '2026-10-25T09:00:00Z',
         eventStatus: 'https://schema.org/EventScheduled',
@@ -24,19 +37,16 @@ export function BrCTFSchema() {
             addressCountry: 'GH',
           },
         },
-        organizer: {
-          '@type': 'Organization',
-          name: 'brCTF',
-          url: 'https://www.brctfghana.com',
-        },
+        organizer: { '@id': `${SITE}/#organization` },
         keywords: 'brCTF, CTF Ghana, cybersecurity competition, capture the flag, ethical hacking',
       },
       {
         '@type': 'Organization',
-        '@id': 'https://www.brctfghana.com/#organization',
+        '@id': `${SITE}/#organization`,
         name: 'brCTF',
-        url: 'https://www.brctfghana.com',
-        logo: 'https://www.brctfghana.com/logo.png',
+        alternateName: 'brCTF Ghana',
+        url: SITE,
+        logo: `${SITE}/brctf-logo.png`,
         description: "Ghana's premier 24-hour cybersecurity competition",
         sameAs: [
           'https://twitter.com/brctfgh',
@@ -48,29 +58,25 @@ export function BrCTFSchema() {
           addressLocality: 'Accra',
         },
       },
-      {
-        '@type': 'WebSite',
-        '@id': 'https://www.brctfghana.com/#website',
-        url: 'https://www.brctfghana.com',
-        name: 'brCTF',
-        description: "Ghana's premier 24-hour cybersecurity competition",
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: {
-            '@type': 'EntryPoint',
-            urlTemplate: 'https://www.brctfghana.com/search?q={search_term_string}',
-          },
-          query_input: 'required name=search_term_string',
-        },
-      },
     ],
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      suppressHydrationWarning
-    />
-  );
+  return <JsonLd schema={schema} />;
+}
+
+// Homepage only: Google reads the site name from WebSite markup on the home page.
+export function WebSiteSchema() {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE}/#website`,
+    url: `${SITE}/`,
+    name: 'brCTF',
+    alternateName: 'brCTF Ghana',
+    description: "Ghana's premier 24-hour cybersecurity competition",
+    publisher: { '@id': `${SITE}/#organization` },
+    inLanguage: 'en-GH',
+  };
+
+  return <JsonLd schema={schema} />;
 }

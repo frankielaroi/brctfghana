@@ -102,7 +102,6 @@ export default function RootLayout({
     <html lang="en" className={`${bricolage.variable} ${geistMono.variable} ${dmSans.variable} ${inter.variable}`}>
       <head>
         <BrCTFSchema />
-        <link rel="canonical" href={siteUrl} />
         <meta name="theme-color" content="#DC2626" />
       </head>
       <body className="antialiased">

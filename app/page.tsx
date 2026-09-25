@@ -10,9 +10,11 @@ import Footer from "@/components/Footer";
 import Pic from "@/public/events/2025/event-1.jpg"
 import WomenInTech from "@/public/IMG_1610.jpg";
 import Sponsors from "@/components/sponsors";
+import { WebSiteSchema } from "@/app/schema";
 
 export default function Home() {
-  const countdown = useCountdown(new Date("2026-10-22T09:00:00"));
+  // Qualifiers, not the finals. "Z" pins this to GMT so the count is the same for every visitor.
+  const countdown = useCountdown(new Date("2026-10-01T08:00:00Z"));
 
   const [heroTyping, setHeroTyping] = useState("");
   const heroSubtitle = "Ghana's Cybersecurity Battleground — From Foothold to Root, Attack to Defense";
@@ -55,6 +57,7 @@ export default function Home() {
 
   return (
     <>
+      <WebSiteSchema />
       <Navbar />
 
       {/* PAGE 1: HERO */}
@@ -117,7 +120,7 @@ export default function Home() {
 
         <div className="opacity-0 animate-[fadeUp_0.8s_1s_forwards]">
           <p className="font-mono text-[10px] text-muted tracking-[0.15em] uppercase mb-3">
-            Time until competition begins
+            Time until qualifiers begin
           </p>
           <div className="flex gap-3 sm:gap-6">
             <div className="flex flex-col items-center gap-1">
