@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { useCountdown } from "@/hooks/useCountdown";
 import Image from "next/image";
 import Link from "next/link";
@@ -165,10 +166,23 @@ const WAYS_IN = [
 
 const SCROLL_MT = "scroll-mt-[72px] lg:scroll-mt-[108px]";
 
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ scaleX }}
+      className="fixed left-0 right-0 top-[72px] lg:top-[108px] z-[90] h-[3px] origin-left bg-[linear-gradient(90deg,var(--color-brand-red),var(--color-gold),var(--color-brand-green-light))]"
+    />
+  );
+}
+
 function Eyebrow({ children, onDark = false }: { children: React.ReactNode; onDark?: boolean }) {
   return (
     <p className={`font-mono text-[11px] font-semibold tracking-[0.2em] uppercase mb-4 flex items-center gap-3 ${onDark ? "text-gold" : "text-brand-red"}`}>
-      <span className={`block w-8 h-[1px] ${onDark ? "bg-gold/60" : "bg-brand-red/50"}`}></span>
+      <span className={`rule block w-8 h-[1px] ${onDark ? "bg-gold/60" : "bg-brand-red/50"}`}></span>
       {children}
     </p>
   );
@@ -206,6 +220,7 @@ export default function Home() {
     <>
       <WebSiteSchema />
       <Navbar />
+      <ScrollProgress />
 
       {/* HERO */}
       <section id="home" className="min-h-screen flex items-center relative pt-[120px] lg:pt-[170px] px-8 lg:px-[60px] pb-[90px] overflow-hidden bg-forest">
@@ -215,7 +230,7 @@ export default function Home() {
           fill
           priority
           placeholder="blur"
-          className="object-cover object-top opacity-45"
+          className="object-cover object-top opacity-45 kenburns"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-forest via-forest/90 to-forest/50"></div>
@@ -230,9 +245,9 @@ export default function Home() {
               Break the Code
             </div>
 
-            <h1 className="font-display text-[clamp(44px,6.6vw,84px)] font-extrabold leading-[0.98] tracking-[-.04em] mb-6 opacity-0 animate-[fadeUp_0.8s_0.4s_forwards]">
-              Together, we secure<br />
-              Ghana&apos;s digital <em className="accent !text-gold">future.</em>
+            <h1 className="font-display text-[clamp(44px,6.6vw,84px)] font-extrabold leading-[0.98] tracking-[-.04em] mb-6">
+              <span className="line-mask"><span className="line-inner">Together, we secure</span></span>
+              <span className="line-mask"><span className="line-inner [animation-delay:0.35s]">Ghana&apos;s digital <em className="accent !text-gold">future.</em></span></span>
             </h1>
 
             <p className="font-serif italic text-[clamp(22px,2.6vw,32px)] text-white/85 leading-[1.2] max-w-[520px] mb-6 opacity-0 animate-[fadeUp_0.8s_0.55s_forwards]">
@@ -318,7 +333,7 @@ export default function Home() {
               src={FinalsPic}
               alt="The 2025 brCTF winning team shaking hands with an organiser as they receive their trophy."
               fill
-              className="object-cover"
+              className="object-cover settle"
               sizes="(max-width: 1024px) 100vw, 50vw"
               loading="lazy"
             />
@@ -504,7 +519,7 @@ export default function Home() {
                 src={featured.src}
                 alt={featured.alt}
                 fill
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                className="object-cover settle"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 loading="lazy"
               />
@@ -520,12 +535,12 @@ export default function Home() {
 
             {pastChampions.map((winner, i) => (
               <div key={winner.year} className={`reveal reveal-delay-${i + 1} flex flex-col rounded-2xl overflow-hidden bg-paper border border-line transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(23,19,15,0.4)]`}>
-                <div className="relative aspect-[4/3] lg:aspect-auto lg:flex-1">
+                <div className="relative aspect-[4/3] lg:aspect-auto lg:flex-1 overflow-hidden">
                   <Image
                     src={winner.src}
                     alt={winner.alt}
                     fill
-                    className="object-cover"
+                    className="object-cover settle"
                     sizes="(max-width: 1024px) 100vw, 25vw"
                     loading="lazy"
                   />
@@ -583,7 +598,7 @@ export default function Home() {
               src={WomenInTech}
               alt="Two women at brCTF 2025, one presenting the other with a trophy on stage."
               fill
-              className="object-cover"
+              className="object-cover settle"
               sizes="(max-width: 1024px) 100vw, 50vw"
               loading="lazy"
             />
