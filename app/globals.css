@@ -14,7 +14,18 @@
   --color-muted2: #9999A2;
   --color-border: rgba(255, 255, 255, 0.07);
   --color-border2: rgba(255, 255, 255, 0.12);
+  --color-cream: #FAF6EF;
+  --color-paper: #FFFFFF;
+  --color-ink: #17130F;
+  --color-ink2: #5C554C;
+  --color-line: rgba(23, 19, 15, 0.1);
+  --color-forest: #0C2B1E;
+  --color-forest2: #123A29;
+  --color-gold: #E3A72F;
   --font-display: var(--font-bricolage);
+  --font-serif: var(--font-instrument-serif);
+  --color-night: #0B0D10;
+  --color-fog: #F3F4F6;
   --font-mono: var(--font-geist-mono);
   --font-body: var(--font-dm-sans);
   --font-sans: var(--font-inter);
@@ -129,6 +140,18 @@ body:has(button:hover) .cursor-ring {
   @apply inline-flex items-center gap-2 font-body text-sm text-muted2 border border-border2 px-7 py-3.5 rounded-md transition-colors duration-200 cursor-none hover:text-white hover:border-white/25;
 }
 
+.btn-outline {
+  @apply inline-flex items-center gap-2 font-mono text-[13px] font-semibold text-ink border border-ink/25 px-7 py-3.5 rounded-md tracking-widest transition-all duration-200 cursor-none hover:bg-ink hover:text-white hover:border-ink;
+}
+/* Serif italic accent word inside display headings */
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-brand-red);
+}
+
 .hero-grid {
   position: absolute;
   inset: 0;
@@ -146,4 +169,38 @@ body:has(button:hover) .cursor-ring {
   width: 800px; height: 600px;
   background: radial-gradient(ellipse, rgba(200,16,46,0.15) 0%, transparent 70%);
   pointer-events: none;
+}
+
+/* MARQUEE */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-row {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee-slow { animation-duration: 70s; }
+.marquee-reverse { animation-direction: reverse; }
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-ink);
+}
+
+/* ACCESSIBILITY */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-row { animation: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; }
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
 }

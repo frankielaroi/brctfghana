@@ -1,87 +1,268 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, X } from "lucide-react";
+
+const REGISTER_URL = "https://brctf.africa/";
+const DISCORD_URL = "https://discord.gg/CdcXNSmcNv";
+const EMAIL = "info@brctfghana.com";
+
+const SOCIALS = [
+  { name: "X", href: "https://x.com/brctf" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/brctf/" },
+  { name: "Discord", href: DISCORD_URL },
+];
+
+type NavItem = { name: string; href: string; external?: boolean };
+type NavGroup = { name: string; href?: string; items?: NavItem[] };
+
+const NAV: NavGroup[] = [
+  {
+    name: "About Us",
+    items: [
+      { name: "Our story", href: "/about" },
+      { name: "Mission & vision", href: "/#about" },
+      { name: "Our partners", href: "/#sponsors" },
+    ],
+  },
+  {
+    name: "What We Do",
+    items: [
+      { name: "Our programmes", href: "/#programmes" },
+      { name: "Women in Cyber", href: "/#women-in-cyber" },
+      { name: "brCTF 2026", href: "/#upcoming-event" },
+    ],
+  },
+  {
+    name: "Our Impact",
+    items: [
+      { name: "Champions", href: "/previous-champions" },
+      { name: "Gallery", href: "/gallery" },
+    ],
+  },
+  {
+    name: "Get Involved",
+    items: [
+      { name: "Volunteer & mentor", href: "/#get-involved" },
+      { name: "Partner with us", href: "/#get-involved" },
+      { name: "Join the community", href: DISCORD_URL, external: true },
+      { name: "Register a team", href: REGISTER_URL, external: true },
+    ],
+  },
+  { name: "Contact", href: "/contact" },
+];
+
+function ItemLink({ item, className, onNavigate }: { item: NavItem; className: string; onNavigate: () => void }) {
+  const body = (
+    <>
+      {item.name}
+      {item.external && <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />}
+    </>
+  );
+  return item.external ? (
+    <a href={item.href} target="_blank" rel="noopener noreferrer" className={className} onClick={onNavigate}>
+      {body}
+    </a>
+  ) : (
+    <Link href={item.href} className={className} onClick={onNavigate}>
+      {body}
+    </Link>
+  );
+}
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname();
+  const navRef = useRef<HTMLElement>(null);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState<string | null>(null);
+
+  const closeAll = () => {
+    setOpenMenu(null);
+    setIsMobileMenuOpen(false);
+  };
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeAll();
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onPointerDown = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenMenu(null);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
   }, []);
 
-  const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Gallery", href: "/gallery" },
-    { name: "Previous Champions", href: "/previous-champions" },
-    { name: "Contact Us", href: "/contact" },
-  ];
-
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-[100] px-8 lg:px-[60px] h-[82px] flex items-center justify-between border-b border-transparent transition-all duration-300 ${
-        isScrolled
-          ? "bg-[#0A0A0B]/85 border-[rgba(255,255,255,0.07)] backdrop-blur-[20px]"
-          : ""
-      }`}
-    >
-      <Link href="/" className="flex items-center gap-3 no-underline text-white relative h-[62px] w-auto pt-1 cursor-none hover:opacity-80 transition-opacity">
-        <Image src="/brctf-logo.png" alt="brCTF Logo" width={120} height={60} className=" object-contain" priority />
-        {/* <span className="hidden xl:inline font-mono text-[11px] tracking-[0.09em] uppercase text-muted2">
-          brCTF - Where Cyber Talent Competes
-        </span> */}
-      </Link>
-
-      <ul className="hidden lg:flex items-center gap-9 list-none">
-        {navLinks.map((link) => (
-          <li key={link.name}>
-            <Link
-              href={link.href}
-              className="font-body text-sm font-normal text-muted2 tracking-[0.01em] nav-link-hover"
-            >
-              {link.name}
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      <Link
-        href="/contact"
-        className="hidden lg:inline-flex font-mono text-[12px] font-semibold text-white bg-brand-red px-5 py-2.5 rounded-md no-underline tracking-[0.05em] transition-all duration-200 cursor-none hover:bg-[#a50d25] hover:-translate-y-[1px]"
-      >
-        Contact →
-      </Link>
-
-      <div
-        className="lg:hidden flex flex-col gap-[5px] cursor-pointer p-1"
-        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-      >
-        <span className="w-[22px] h-[1.5px] bg-white transition-all duration-300"></span>
-        <span className="w-[22px] h-[1.5px] bg-white transition-all duration-300"></span>
-        <span className="w-[22px] h-[1.5px] bg-white transition-all duration-300"></span>
+    <nav ref={navRef} className="fixed top-0 left-0 right-0 z-[100] font-sans">
+      {/* Utility bar */}
+      <div className="hidden lg:block bg-brand-red text-white">
+        <div className="max-w-[1320px] mx-auto h-[36px] px-[60px] flex items-center justify-between text-[13px]">
+          <p className="font-medium">A Ghanaian cybersecurity NGO, building defenders together since 2023.</p>
+          <div className="flex items-center gap-6">
+            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 cursor-none transition-opacity duration-200 hover:opacity-75">
+              <Mail className="w-3.5 h-3.5" />
+              {EMAIL}
+            </a>
+            <span className="w-px h-4 bg-white/40"></span>
+            {SOCIALS.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium cursor-none transition-opacity duration-200 hover:opacity-75"
+              >
+                {social.name}
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
 
+      {/* Main bar */}
+      <div className="bg-[#0A0A0B] border-b border-white/10">
+        <div className="max-w-[1320px] mx-auto h-[72px] px-5 sm:px-8 lg:px-[60px] flex items-center justify-between gap-6">
+          <Link href="/" className="flex items-center gap-3 shrink-0 cursor-none hover:opacity-80 transition-opacity duration-200" onClick={closeAll}>
+            <Image src="/brctf-logo.png" alt="brCTF home" width={100} height={50} className="object-contain h-[50px] w-auto" priority />
+          </Link>
+
+          <ul className="hidden lg:flex items-center list-none h-full" onMouseLeave={() => setOpenMenu(null)}>
+            {NAV.map((group) => {
+              if (!group.items) {
+                return (
+                  <li key={group.name} className="h-full flex items-center" onMouseEnter={() => setOpenMenu(null)}>
+                    <Link
+                      href={group.href!}
+                      aria-current={pathname === group.href ? "page" : undefined}
+                      className="inline-flex items-center h-[44px] px-4 text-[15px] font-medium text-white/80 cursor-none transition-colors duration-200 hover:text-white"
+                    >
+                      {group.name}
+                    </Link>
+                  </li>
+                );
+              }
+
+              const isOpen = openMenu === group.name;
+              return (
+                <li key={group.name} className="relative h-full flex items-center" onMouseEnter={() => setOpenMenu(group.name)}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-haspopup="true"
+                    onClick={() => setOpenMenu(isOpen ? null : group.name)}
+                    className={`inline-flex items-center gap-1.5 h-[44px] px-4 text-[15px] font-medium cursor-none transition-colors duration-200 ${
+                      isOpen ? "text-white" : "text-white/80 hover:text-white"
+                    }`}
+                  >
+                    {group.name}
+                    <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+                  </button>
+
+                  {isOpen && (
+                    <ul className="absolute top-full left-0 min-w-[240px] bg-white text-night border-t-[3px] border-brand-red shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)] py-2 list-none animate-[dropIn_0.2s_ease-out]">
+                      {group.items.map((item) => (
+                        <li key={item.name}>
+                          <ItemLink
+                            item={item}
+                            onNavigate={closeAll}
+                            className="flex items-center justify-between gap-4 px-5 py-3 text-[15px] font-medium cursor-none transition-colors duration-200 hover:bg-fog hover:text-brand-red"
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+
+          <Link
+            href="/#get-involved"
+            className="hidden lg:inline-flex items-center gap-2 h-[46px] px-6 bg-brand-red text-white text-[15px] font-semibold shrink-0 cursor-none transition-colors duration-200 hover:bg-white hover:text-night"
+          >
+            Partner With Us
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+
+          <button
+            type="button"
+            className="lg:hidden w-[44px] h-[44px] flex items-center justify-center text-white bg-white/10"
+            aria-label="Toggle menu"
+            aria-expanded={isMobileMenuOpen}
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile menu */}
       {isMobileMenuOpen && (
-        <ul className="absolute top-[82px] left-0 right-0 bg-surface px-8 py-6 border-b border-[rgba(255,255,255,0.07)] flex flex-col gap-5 lg:hidden shadow-xl z-[99]">
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              <Link
-                href={link.href}
-                className="font-body text-base font-normal text-muted2 tracking-[0.01em] nav-link-hover"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {link.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="lg:hidden max-h-[calc(100vh-72px)] overflow-y-auto bg-[#0A0A0B] border-b border-white/10 px-5 sm:px-8 pb-6">
+          {NAV.map((group) => {
+            if (!group.items) {
+              return (
+                <Link
+                  key={group.name}
+                  href={group.href!}
+                  onClick={closeAll}
+                  className="flex items-center h-[56px] border-b border-white/10 text-[17px] font-semibold text-white"
+                >
+                  {group.name}
+                </Link>
+              );
+            }
+
+            const isOpen = mobileSection === group.name;
+            return (
+              <div key={group.name} className="border-b border-white/10">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setMobileSection(isOpen ? null : group.name)}
+                  className="w-full flex items-center justify-between h-[56px] text-[17px] font-semibold text-white"
+                >
+                  {group.name}
+                  <ChevronDown className={`w-5 h-5 text-white/60 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+                </button>
+                {isOpen && (
+                  <ul className="pb-3 list-none">
+                    {group.items.map((item) => (
+                      <li key={item.name}>
+                        <ItemLink
+                          item={item}
+                          onNavigate={closeAll}
+                          className="flex items-center gap-2 h-[46px] pl-4 border-l-2 border-brand-red text-[15px] text-white/75"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
+
+          <Link
+            href="/#get-involved"
+            onClick={closeAll}
+            className="mt-6 flex items-center justify-center gap-2 h-[50px] bg-brand-red text-white text-[15px] font-semibold"
+          >
+            Partner With Us
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <a href={`mailto:${EMAIL}`} className="mt-4 flex items-center justify-center gap-2 text-[14px] text-white/60">
+            <Mail className="w-4 h-4" />
+            {EMAIL}
+          </a>
+        </div>
       )}
     </nav>
   );

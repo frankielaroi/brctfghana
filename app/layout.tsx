@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Bricolage_Grotesque, Geist_Mono, DM_Sans, Inter } from 'next/font/google';
+import { Bricolage_Grotesque, Geist_Mono, DM_Sans, Inter, Instrument_Serif } from 'next/font/google';
 import './globals.css';
 import Cursor from '@/app/cursor';
 import { BrCTFSchema } from '@/app/schema';
@@ -27,10 +27,17 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-instrument-serif',
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'brCTF - Ghana\'s Premier 24-Hour Cybersecurity Competition',
+    default: 'brCTF - Ghana\'s Cybersecurity Community | Break the Code',
     template: '%s | brCTF',
   },
   icons: {
@@ -38,7 +45,7 @@ export const metadata: Metadata = {
     shortcut: '/brctf-logo.png',
     apple: '/brctf-logo.png',
   },
-  description: 'Break the code and capture the flag. Join Ghana\'s premier 24-hour cybersecurity competition. brCTF 2026 - where cyber talent competes. October 23-25, 2026 in Accra.',
+  description: 'brCTF is a Ghanaian cybersecurity NGO and community uniting students, professionals, mentors and partners through hands-on training, mentorship and an annual Capture the Flag competition in Accra.',
   applicationName: 'brCTF',
   keywords: [
     'brCTF',
@@ -59,8 +66,8 @@ export const metadata: Metadata = {
     type: 'website',
     url: '/',
     siteName: 'brCTF',
-    title: 'brCTF - Ghana\'s Premier 24-Hour Cybersecurity Competition',
-    description: 'Break the code and capture the flag. Join Ghana\'s premier 24-hour cybersecurity competition. October 23-25, 2026 in Accra.',
+    title: 'brCTF - Ghana\'s Cybersecurity Community | Break the Code',
+    description: 'A Ghanaian cybersecurity NGO and community. It takes a community to secure a nation: join, mentor, partner or compete.',
     locale: 'en_GH',
     images: [
       {
@@ -74,8 +81,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'brCTF - Ghana\'s Premier CTF Competition',
-    description: 'Break the code and capture the flag. Ghana\'s premier 24-hour cybersecurity competition. October 23-25, 2026.',
+    title: 'brCTF - Ghana\'s Cybersecurity Community',
+    description: 'A Ghanaian cybersecurity NGO and community. It takes a community to secure a nation.',
     creator: '@brctfgh',
   },
   robots: {
@@ -99,7 +106,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${geistMono.variable} ${dmSans.variable} ${inter.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${geistMono.variable} ${dmSans.variable} ${inter.variable} ${instrumentSerif.variable}`}>
       <head>
         <BrCTFSchema />
         <meta name="theme-color" content="#DC2626" />

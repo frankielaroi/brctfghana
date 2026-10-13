@@ -11,19 +11,21 @@ export default function Footer() {
               <Image src="/brctf-logo.png" alt="brCTF Logo" width={120} height={60} className="object-contain" />
             </div>
             <p className="text-[14px] text-muted leading-[1.6]">
-              Break the Code: Capture the Flag. Ghana&apos;s annual 24-hour cybersecurity competition, forging the digital defenders of tomorrow since 2023.
+              brCTF (Break the Code: Capture the Flag) is a Ghanaian cybersecurity NGO and community, bringing people together to forge the digital defenders of tomorrow since 2023.
+            </p>
+            <p className="text-[14px] text-muted2 mt-5">
+              <a href="mailto:info@brctfghana.com" className="nav-link-hover">info@brctfghana.com</a>
             </p>
           </div>
-          
+
           <div className="flex flex-col sm:flex-row gap-10 lg:gap-16">
             <div>
-              <h4 className="font-mono text-[10px] text-muted tracking-[0.15em] uppercase mb-4">Navigation</h4>
+              <h4 className="font-mono text-[10px] text-muted tracking-[0.15em] uppercase mb-4">Navigate</h4>
               <ul className="space-y-2.5">
                 {[
-                  {name: "Home", href: "/"},
-                  {name: "About", href: "/about"},
+                  {name: "About Us", href: "/about"},
                   {name: "Gallery", href: "/gallery"},
-                  {name: "Contact Us", href: "/contact"}
+                  {name: "Previous Champions", href: "/previous-champions"},
                 ].map(l => (
                   <li key={l.name}>
                     <Link href={l.href} className="text-[14px] text-muted2 nav-link-hover">
@@ -33,20 +35,21 @@ export default function Footer() {
                 ))}
               </ul>
             </div>
-            
+
             <div>
-              <h4 className="font-mono text-[10px] text-muted tracking-[0.15em] uppercase mb-4">Competition</h4>
+              <h4 className="font-mono text-[10px] text-muted tracking-[0.15em] uppercase mb-4">Get Involved</h4>
               <ul className="space-y-2.5">
-                <li><a href="mailto:info@brctfghana.com" className="text-[14px] text-muted2 nav-link-hover">Contact Us</a></li>
-                <li><a href="mailto:info@brctfghana.com" className="text-[14px] text-muted2 nav-link-hover">Sponsorships</a></li>
-                <li><a href="mailto:info@brctfghana.com" className="text-[14px] text-muted2 nav-link-hover">Call for Papers</a></li>
+                <li><a href="https://brctf.africa/" target="_blank" rel="noopener noreferrer" className="text-[14px] text-muted2 nav-link-hover">Register</a></li>
+                <li><Link href="/#get-involved" className="text-[14px] text-muted2 nav-link-hover">Sponsorships</Link></li>
+                <li><Link href="/#get-involved" className="text-[14px] text-muted2 nav-link-hover">Call for Papers</Link></li>
+                <li><Link href="/contact" className="text-[14px] text-muted2 nav-link-hover">Contact</Link></li>
               </ul>
             </div>
 
             <div>
               <h4 className="font-mono text-[10px] text-muted tracking-[0.15em] uppercase mb-4">Event Details</h4>
               <ul className="space-y-2.5">
-                <li className="text-[14px] text-muted2">Oct 23–25, 2026</li>
+                <li className="text-[14px] text-muted2">Oct 22–24, 2026</li>
                 <li className="text-[14px] text-muted2">Kobi&apos;s Event Centre</li>
                 <li className="text-[14px] text-muted2">Accra, Ghana</li>
                 <li className="text-[14px] text-muted2">The Black Star Edition</li>
@@ -59,6 +62,7 @@ export default function Footer() {
           <p className="font-mono text-[11px] text-muted tracking-[0.05em] text-center sm:text-left">
             © 2026 brCTF. Organised by the brCTF Team. All rights reserved.
           </p>
+          <p className="font-display text-[14px] font-semibold text-white/80">No one secures a nation alone.</p>
           <div className="flex gap-4">
             {[
               { name: "Twitter", href: "https://x.com/brctf" },
