@@ -1,6 +1,6 @@
 # Quick Start: SEO Implementation for brCTF
 
-## What Was Just Implemented ✅
+## What Was Just Implemented. ✅
 
 ### 1. **Schema Markup** (Created `/app/schema.tsx`)
 - Event schema with competition details
