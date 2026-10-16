@@ -14,7 +14,18 @@
   --color-muted2: #9999A2;
   --color-border: rgba(255, 255, 255, 0.07);
   --color-border2: rgba(255, 255, 255, 0.12);
+  --color-cream: #FAF6EF;
+  --color-paper: #FFFFFF;
+  --color-ink: #17130F;
+  --color-ink2: #5C554C;
+  --color-line: rgba(23, 19, 15, 0.1);
+  --color-forest: #0C2B1E;
+  --color-forest2: #123A29;
+  --color-gold: #E3A72F;
   --font-display: var(--font-bricolage);
+  --font-serif: var(--font-instrument-serif);
+  --color-night: #0B0D10;
+  --color-fog: #F3F4F6;
   --font-mono: var(--font-geist-mono);
   --font-body: var(--font-dm-sans);
   --font-sans: var(--font-inter);
@@ -107,7 +118,11 @@ body:has(button:hover) .cursor-ring {
 .reveal {
   opacity: 0;
   transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 .reveal.visible {
   opacity: 1;
@@ -129,6 +144,18 @@ body:has(button:hover) .cursor-ring {
   @apply inline-flex items-center gap-2 font-body text-sm text-muted2 border border-border2 px-7 py-3.5 rounded-md transition-colors duration-200 cursor-none hover:text-white hover:border-white/25;
 }
 
+.btn-outline {
+  @apply inline-flex items-center gap-2 font-mono text-[13px] font-semibold text-ink border border-ink/25 px-7 py-3.5 rounded-md tracking-widest transition-all duration-200 cursor-none hover:bg-ink hover:text-white hover:border-ink;
+}
+/* Serif italic accent word inside display headings */
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-brand-red);
+}
+
 .hero-grid {
   position: absolute;
   inset: 0;
@@ -147,3 +174,84 @@ body:has(button:hover) .cursor-ring {
   background: radial-gradient(ellipse, rgba(200,16,46,0.15) 0%, transparent 70%);
   pointer-events: none;
 }
+
+/* MARQUEE */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-row {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee-slow { animation-duration: 70s; }
+.marquee-reverse { animation-direction: reverse; }
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-ink);
+}
+
+/* ACCESSIBILITY */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal .settle, .reveal .rule { transform: none; transition: none; }
+  .line-inner { transform: none; }
+  .kenburns { animation: none; }
+  .marquee-row { animation: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; }
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOTION */
+/* Headline lines rise out of a mask */
+@keyframes lineUp {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0 0.16em;
+  margin-bottom: -0.16em;
+}
+.line-inner {
+  display: block;
+  transform: translateY(110%);
+  animation: lineUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+/* Slow drift on the hero photo */
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+.kenburns {
+  animation: kenburns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Photos settle into place as their block scrolls in */
+.reveal .settle {
+  transform: scale(1.14);
+  transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible .settle { transform: scale(1); }
+
+/* The short rule beside each section label draws itself in */
+.reveal .rule {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
+}
+.reveal.visible .rule { transform: scaleX(1); }
+

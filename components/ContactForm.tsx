@@ -2,7 +2,7 @@
 
 import { useForm, ValidationError } from "@formspree/react";
 
-export default function ContactForm() {
+export default function ContactForm({ topic }: { topic?: string }) {
   const [state, handleSubmit] = useForm("mzdyqwrz");
 
   if (state.succeeded) {
@@ -79,6 +79,8 @@ export default function ContactForm() {
           className="text-[12px] text-brand-red-light"
         />
       </div>
+
+      {topic && <input type="hidden" name="topic" value={topic} />}
 
       <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
 

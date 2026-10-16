@@ -1,19 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { SPONSORS } from "@/lib/content";
 
-
-const SPONSORS = [
-    { name: "CSA", logoSrc: "/Logos/CSA LOGO 2 text .png", href: "#" },
-    { name: "Darko Institute", logoSrc: "/Logos/Darko Institute Logo - _Original Colors.png", href: "#" },
-    { name: "Deloitte", logoSrc: "https://vmduewscwfejlkfouqhn.supabase.co/storage/v1/object/public/testing/Deloitte.png", href: "#" },
-    { name: "Direct Warranty", logoSrc: "/DirectWarranty.jpg", href: "#" },
-    { name: "Data Systems", logoSrc: "/Logos/DSG LOGO.png", href: "#" },
-    { name: "Kweku Tech", logoSrc: "/Logos/KwekuTech-logo-primary.png", href: "#" },
-    { name: "OOSec", logoSrc: "/Logos/OOSEC-LOGO-TRANSPARENT-DARK (1).png", href: "#" },
-    { name: "Resolve System Limited", logoSrc: "/Logos/Resolve Systems Limited.jpg", href: "#" },
-    { name :"Dynamic Data Solutions", logoSrc: "/Logos/DDS.png", href: "#" },
-];
 
 function LogoPlaceholder({ name }: { name: string }) {
     const initials = name
@@ -63,6 +52,7 @@ export default function Sponsors() {
                             {[...SPONSORS, ...SPONSORS].map((sponsor, index) => (
                                 <a
                                     key={`${sponsor.name}-${index}`}
+                                    href={sponsor.href !== "#" ? sponsor.href : undefined}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="group shrink-0 w-[220px] h-[82px] bg-black border border-border rounded-lg px-3 py-2.5 flex items-center gap-3 transition-colors duration-300 hover:border-brand-red/40"
