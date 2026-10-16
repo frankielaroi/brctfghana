@@ -11,32 +11,22 @@ import {
   Briefcase,
   Building2,
   Landmark,
-  Handshake,
-  Mic,
-  Flag,
   CalendarDays,
   Users,
   Sparkles,
   ArrowRight,
-  Monitor,
-  Cctv,
-  Fingerprint,
-  Car,
-  SatelliteDish,
-  Drone,
-  ShieldCheck,
   BadgeCheck,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ContactForm from "@/components/ContactForm";
 import HeroPic from "@/public/events/2025/event-1.jpg";
 import FinalsPic from "@/public/events/2025/event-3.jpg";
 import WomenInTech from "@/public/IMG_1610.jpg";
 import Sponsors from "@/components/sponsors";
 import { WebSiteSchema } from "@/app/schema";
+import InvolveForm from "@/components/ngo/InvolveForm";
+import { REGISTER_URL, GIRLS_PILLARS, TRAININGS, STORY, EVENT_DAYS, VALUES, OBJECTIVES } from "@/lib/content";
 
-const REGISTER_URL = "https://brctf.africa/";
 
 const HERO_FACTS = [
   { icon: BadgeCheck, badge: "100%", label: "Free training, no fees" },
@@ -53,128 +43,11 @@ const COMMUNITY = [
   { icon: Landmark, name: "Academia & Government", text: "Shaping the future" },
 ];
 
-const GIRLS_PILLARS = [
-  {
-    title: "Learn for free",
-    text: "Every one of our training programmes is open to girls and young women at no cost, from computer basics to cybersecurity.",
-  },
-  {
-    title: "Compete & lead",
-    text: "Inclusive team-building support and room to captain a team, take the stage, and be seen doing it.",
-  },
-  {
-    title: "Mentor & be mentored",
-    text: "Dedicated mentorship sessions that connect newcomers with people who have walked the path.",
-  },
-];
 
-const TRAININGS = [
-  {
-    icon: Monitor,
-    name: "Computer Training",
-    text: "From first keystrokes to confident everyday use: the digital foundation every other skill is built on.",
-  },
-  {
-    icon: Cctv,
-    name: "CCTV Installation",
-    text: "Plan, mount, cable, and configure camera systems that keep homes, shops, and offices safe.",
-  },
-  {
-    icon: Fingerprint,
-    name: "Biometric Device Installation",
-    text: "Install and set up fingerprint and face-recognition systems for access control and attendance.",
-  },
-  {
-    icon: Car,
-    name: "Vehicle Tracking",
-    text: "Fit, configure, and monitor GPS tracking devices for private cars and commercial fleets.",
-  },
-  {
-    icon: SatelliteDish,
-    name: "Satellite Installation",
-    text: "Align dishes, run cabling, and commission satellite TV and internet connections.",
-  },
-  {
-    icon: Drone,
-    name: "Drone Pilot Training",
-    text: "Learn to fly safely and confidently, with the skills behind aerial photography, survey, and mapping.",
-  },
-  {
-    icon: ShieldCheck,
-    name: "Cybersecurity & Ethical Hacking",
-    text: "Hands-on challenges in web security, cryptography, forensics, and networks, the skills our competition is built on.",
-  },
-];
 
-const STORY = [
-  {
-    year: "2023",
-    title: "It started with a competition",
-    text: "Break the Code: Capture the Flag began as a 24-hour hacking competition, held every October during National Cybersecurity Awareness Month.",
-  },
-  {
-    year: "2025",
-    title: "It grew into a movement",
-    text: "A national conference, fifteen finalist teams, and the Cyber Security Authority of Ghana as institutional partner, with government, industry, and academia on one stage.",
-  },
-  {
-    year: "Today",
-    title: "Now we open the doors to everyone",
-    text: "Free, hands-on training in the practical skills Ghana runs on, with girls and young women at the heart of everything we do.",
-  },
-];
 
-const EVENT_DAYS = [
-  { day: "Day 1", text: "Conference keynotes, technical workshops, and policy panels" },
-  { day: "Day 2", text: "The 24-hour competition begins, with training labs, a cyber job fair, and exhibitions" },
-  { day: "Day 3", text: "Competition finals and the awards ceremony" },
-];
 
-const VALUES = [
-  {
-    name: "Inclusion",
-    text: "Girls and young women first, and everyone welcome: students, professionals, and career-switchers learn side by side.",
-  },
-  {
-    name: "Access",
-    text: "Our training is free. Cost should never decide who gets to build Ghana's digital future.",
-  },
-  {
-    name: "Collaboration",
-    text: "Academia, industry, and public institutions solve problems together. Partners are part of the community, not spectators.",
-  },
-  {
-    name: "Practice",
-    text: "Realistic scenarios and hands-on learning that translate directly into jobs and livelihoods.",
-  },
-  {
-    name: "Excellence",
-    text: "Each edition and every programme builds on the last, raising the standard every year.",
-  },
-];
 
-const OBJECTIVES = [
-  {
-    title: "Build skills",
-    text: "Enhance cybersecurity skills among students, professionals, and enthusiasts.",
-  },
-  {
-    title: "Raise awareness",
-    text: "Raise national awareness of cybersecurity threats and defences.",
-  },
-  {
-    title: "Share knowledge",
-    text: "Promote collaboration and knowledge sharing within Ghana's cybersecurity community.",
-  },
-  {
-    title: "Discover talent",
-    text: "Identify and develop talent for industry recruitment and national cyber resilience.",
-  },
-  {
-    title: "Serve the nation",
-    text: "Contribute to national cybersecurity efforts in line with Ghana's Digital Transformation and Cybersecurity Development agendas.",
-  },
-];
 
 const CHAMPIONS = [
   {
@@ -197,28 +70,6 @@ const CHAMPIONS = [
   },
 ];
 
-const WAYS_IN = [
-  {
-    icon: GraduationCap,
-    name: "Join a Free Training",
-    text: "Tell us which programme you want to take. Girls and young women are especially encouraged to apply.",
-  },
-  {
-    icon: Handshake,
-    name: "Partner & Sponsor",
-    text: "Fund a training cohort, donate equipment, or stand with us at brCTF 2026.",
-  },
-  {
-    icon: Mic,
-    name: "Volunteer & Mentor",
-    text: "Teach a class, mentor a learner, or serve as a judge or technical adviser.",
-  },
-  {
-    icon: Flag,
-    name: "Compete & Learn",
-    text: "Build your team of four, sharpen your skills, and step into the arena.",
-  },
-];
 
 const SCROLL_MT = "scroll-mt-[72px] lg:scroll-mt-[108px]";
 
@@ -249,7 +100,6 @@ export default function Home() {
   const countdown = useCountdown(new Date("2026-10-22T09:00:00Z"));
 
   const [activeValue, setActiveValue] = useState(0);
-  const [activeWay, setActiveWay] = useState(0);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -318,11 +168,11 @@ export default function Home() {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 opacity-0 animate-[fadeUp_0.8s_0.9s_forwards]">
-              <a href="#training" className="btn-primary">
+              <Link href="/training" className="btn-primary">
                 <GraduationCap className="w-4 h-4" />
                 Explore Free Training
-              </a>
-              <a href="#get-involved" className="btn-ghost !text-white/80 !border-white/25 hover:!border-white/60">Partner With Us</a>
+              </Link>
+              <Link href="/partners" className="btn-ghost !text-white/80 !border-white/25 hover:!border-white/60">Partner With Us</Link>
             </div>
           </div>
 
@@ -413,9 +263,9 @@ export default function Home() {
               </p>
             </div>
             <div className="lg:col-span-4 flex lg:justify-end">
-              <a href="#get-involved" className="btn-primary">
-                Join Girls in Cyber →
-              </a>
+              <Link href="/girls-in-cybersecurity" className="btn-primary">
+                Our Core Mission →
+              </Link>
             </div>
           </div>
 
@@ -471,13 +321,13 @@ export default function Home() {
               </div>
             ))}
 
-            <a href="#get-involved" className="reveal reveal-delay-3 group bg-forest text-white rounded-2xl p-7 flex flex-col justify-between min-h-[240px] cursor-none hover:-translate-y-1">
-              <p className="font-mono text-[10px] font-semibold text-gold tracking-[0.18em] uppercase">Places are limited</p>
+            <Link href="/training" className="reveal reveal-delay-3 group bg-forest text-white rounded-2xl p-7 flex flex-col justify-between min-h-[240px] cursor-none hover:-translate-y-1">
+              <p className="font-mono text-[10px] font-semibold text-gold tracking-[0.18em] uppercase">Every programme is free</p>
               <p className="font-display text-[26px] font-extrabold tracking-[-.02em] leading-[1.1] flex items-end justify-between gap-4">
-                Register your interest
+                See the full programme
                 <ArrowRight className="w-6 h-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
               </p>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -534,7 +384,7 @@ export default function Home() {
                 <p className="text-[15px] text-ink2 leading-[1.65]">{VALUES[activeValue].text}</p>
               </div>
 
-              <Link href="/about" className="btn-outline mt-9">More About Us →</Link>
+              <Link href="/about" className="btn-outline mt-9">Read Our Story →</Link>
             </div>
 
             <div className="reveal reveal-delay-1 flex flex-col gap-5">
@@ -640,9 +490,12 @@ export default function Home() {
               ))}
             </ol>
 
-            <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
-              Register Now →
-            </a>
+            <div className="flex flex-wrap gap-4">
+              <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                Register Now →
+              </a>
+              <Link href="/competition" className="btn-outline">About the Competition</Link>
+            </div>
           </div>
         </div>
       </section>
@@ -727,56 +580,17 @@ export default function Home() {
 
       {/* GET INVOLVED */}
       <section id="get-involved" className={`py-[80px] lg:py-[120px] px-8 lg:px-[60px] bg-cream text-ink ${SCROLL_MT}`}>
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          <div className="reveal">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="reveal mb-12 max-w-[640px]">
             <Eyebrow>Get involved</Eyebrow>
             <h2 className="font-display text-[clamp(36px,5vw,60px)] font-extrabold tracking-[-.03em] leading-none mb-5">
               We are stronger <em className="accent">together.</em>
             </h2>
-            <p className="text-[17px] text-ink2 max-w-[520px] leading-[1.7] mb-9">
+            <p className="text-[17px] text-ink2 leading-[1.7]">
               Learn with us, teach with us, or fund the next cohort. Every free place in a classroom starts with someone who decided to show up.
             </p>
-
-            <div className="flex flex-col gap-3">
-              {WAYS_IN.map(({ icon: Icon, name, text }, i) => (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => setActiveWay(i)}
-                  aria-pressed={activeWay === i}
-                  className={`flex items-center gap-5 text-left p-5 rounded-xl border-l-[3px] cursor-none transition-all duration-200 ${
-                    activeWay === i
-                      ? "bg-paper border-brand-red shadow-[0_18px_50px_-28px_rgba(23,19,15,0.45)]"
-                      : "border-transparent hover:bg-paper/70"
-                  }`}
-                >
-                  <span className={`w-[46px] h-[46px] shrink-0 rounded-full flex items-center justify-center transition-colors duration-200 ${
-                    activeWay === i ? "bg-brand-red text-white" : "bg-brand-red-dim text-brand-red"
-                  }`}>
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <span>
-                    <span className="block font-display text-[18px] font-bold tracking-[-.01em] mb-1">{name}</span>
-                    <span className="block text-[14px] text-ink2 leading-[1.55]">{text}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
           </div>
-
-          <div className="reveal reveal-delay-1 bg-forest text-white rounded-2xl p-7 sm:p-10 shadow-[0_30px_80px_-30px_rgba(12,43,30,0.7)]">
-            <h3 className="font-display text-[30px] font-extrabold tracking-[-.02em] mb-2">
-              Let&apos;s build it <em className="accent !text-gold">together</em>
-            </h3>
-            <p className="text-[14px] text-white/70 mb-7">
-              Fill the form below for: <span className="text-white font-semibold">{WAYS_IN[activeWay].name}</span>
-            </p>
-            <ContactForm topic={WAYS_IN[activeWay].name} />
-            <p className="text-[13px] text-white/50 mt-6">
-              Prefer email?{" "}
-              <a href="mailto:info@brctfghana.com" className="text-gold cursor-none transition-colors duration-200 hover:text-white">info@brctfghana.com</a>
-            </p>
-          </div>
+          <InvolveForm />
         </div>
       </section>
 

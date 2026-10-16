@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 
-export default function AboutClient() {
+// Adds .visible to every .reveal element as it scrolls into view.
+export default function RevealObserver() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -20,7 +21,5 @@ export default function AboutClient() {
     return () => observer.disconnect();
   }, []);
 
-  // This component just sets up the intersection observer
-  // The actual content is rendered in the server component
   return null;
 }

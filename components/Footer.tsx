@@ -24,8 +24,11 @@ export default function Footer() {
               <ul className="space-y-2.5">
                 {[
                   {name: "About Us", href: "/about"},
+                  {name: "Free Training", href: "/training"},
+                  {name: "Girls in Cybersecurity", href: "/girls-in-cybersecurity"},
+                  {name: "brCTF 2026", href: "/competition"},
+                  {name: "Hall of Fame", href: "/previous-champions"},
                   {name: "Gallery", href: "/gallery"},
-                  {name: "Previous Champions", href: "/previous-champions"},
                 ].map(l => (
                   <li key={l.name}>
                     <Link href={l.href} className="text-[14px] text-muted2 nav-link-hover">
@@ -40,8 +43,9 @@ export default function Footer() {
               <h4 className="font-mono text-[10px] text-muted tracking-[0.15em] uppercase mb-4">Get Involved</h4>
               <ul className="space-y-2.5">
                 <li><a href="https://brctf.africa/" target="_blank" rel="noopener noreferrer" className="text-[14px] text-muted2 nav-link-hover">Register</a></li>
-                <li><Link href="/#get-involved" className="text-[14px] text-muted2 nav-link-hover">Sponsorships</Link></li>
-                <li><Link href="/#get-involved" className="text-[14px] text-muted2 nav-link-hover">Call for Papers</Link></li>
+                <li><Link href="/get-involved" className="text-[14px] text-muted2 nav-link-hover">Join a Training</Link></li>
+                <li><Link href="/partners" className="text-[14px] text-muted2 nav-link-hover">Partners &amp; Sponsors</Link></li>
+                <li><Link href="/get-involved" className="text-[14px] text-muted2 nav-link-hover">Volunteer</Link></li>
                 <li><Link href="/contact" className="text-[14px] text-muted2 nav-link-hover">Contact</Link></li>
               </ul>
             </div>

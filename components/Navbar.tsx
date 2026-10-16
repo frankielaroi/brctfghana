@@ -24,31 +24,31 @@ const NAV: NavGroup[] = [
     name: "About Us",
     items: [
       { name: "Our story", href: "/about" },
-      { name: "Mission & vision", href: "/#about" },
-      { name: "Our partners", href: "/#sponsors" },
+      { name: "Mission & values", href: "/about#mission" },
+      { name: "Partners & sponsors", href: "/partners" },
     ],
   },
   {
     name: "What We Do",
     items: [
-      { name: "Free training", href: "/#training" },
-      { name: "Girls in Cybersecurity", href: "/#women-in-cyber" },
-      { name: "brCTF 2026", href: "/#upcoming-event" },
+      { name: "Free training", href: "/training" },
+      { name: "Girls in Cybersecurity", href: "/girls-in-cybersecurity" },
+      { name: "brCTF 2026 competition", href: "/competition" },
     ],
   },
   {
     name: "Our Impact",
     items: [
-      { name: "Champions", href: "/previous-champions" },
+      { name: "Hall of fame", href: "/previous-champions" },
       { name: "Gallery", href: "/gallery" },
     ],
   },
   {
     name: "Get Involved",
     items: [
-      { name: "Join a free training", href: "/#get-involved" },
-      { name: "Volunteer & mentor", href: "/#get-involved" },
-      { name: "Partner with us", href: "/#get-involved" },
+      { name: "Join a free training", href: "/get-involved" },
+      { name: "Volunteer & mentor", href: "/get-involved" },
+      { name: "Partner with us", href: "/partners" },
       { name: "Join the community", href: DISCORD_URL, external: true },
       { name: "Register a team", href: REGISTER_URL, external: true },
     ],
@@ -186,7 +186,7 @@ export default function Navbar() {
           </ul>
 
           <Link
-            href="/#get-involved"
+            href="/partners"
             className="hidden lg:inline-flex items-center gap-2 h-[46px] px-6 bg-brand-red text-white text-[15px] font-semibold shrink-0 cursor-none transition-colors duration-200 hover:bg-white hover:text-night"
           >
             Partner With Us
@@ -252,7 +252,7 @@ export default function Navbar() {
           })}
 
           <Link
-            href="/#get-involved"
+            href="/partners"
             onClick={closeAll}
             className="mt-6 flex items-center justify-center gap-2 h-[50px] bg-brand-red text-white text-[15px] font-semibold"
           >

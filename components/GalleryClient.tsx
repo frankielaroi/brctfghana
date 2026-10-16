@@ -63,52 +63,54 @@ export default function GalleryClient() {
   const activeGallery = galleryByYear.find((yearBlock) => yearBlock.year === activeYear) ?? galleryByYear[0];
 
   return (
-    <section className="px-8 lg:px-[60px] max-w-[1200px] mx-auto py-12 lg:py-16 border-t border-border/60">
-      <div className="flex flex-col gap-8">
-        <div className="flex flex-wrap items-center gap-3">
-          {galleryByYear.map((yearBlock) => {
-            const isActive = yearBlock.year === activeYear;
+    <section className="px-8 lg:px-[60px] py-[80px] lg:py-[110px]">
+      <div className="max-w-[1200px] mx-auto flex flex-col gap-10">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+          <div>
+            <p className="font-mono text-[11px] font-semibold text-brand-red tracking-[0.2em] uppercase mb-4 flex items-center gap-3">
+              <span className="block w-8 h-[1px] bg-brand-red/50" />
+              brCTF {activeGallery.year}
+            </p>
+            <h2 className="font-display text-[clamp(34px,4.6vw,56px)] font-extrabold tracking-[-.03em] leading-none">
+              The {activeGallery.year} <em className="accent">edition.</em>
+            </h2>
+          </div>
 
-            return (
-              <button
-                key={yearBlock.year}
-                type="button"
-                onClick={() => setActiveYear(yearBlock.year)}
-                className={`rounded-full border px-4 py-2 font-mono text-[11px] tracking-[0.2em] uppercase transition-all duration-200 ${
-                  isActive
-                    ? "border-brand-red bg-brand-red text-white"
-                    : "border-border bg-black text-muted2 hover:border-brand-red/30 hover:text-white"
-                }`}
-                aria-pressed={isActive}
-              >
-                {yearBlock.year}
-              </button>
-            );
-          })}
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Choose a year">
+            {galleryByYear.map((yearBlock) => {
+              const isActive = yearBlock.year === activeYear;
+
+              return (
+                <button
+                  key={yearBlock.year}
+                  type="button"
+                  onClick={() => setActiveYear(yearBlock.year)}
+                  className={`h-[44px] rounded-full border px-5 font-mono text-[12px] font-semibold tracking-[0.16em] uppercase cursor-none transition-colors duration-200 ${
+                    isActive
+                      ? "border-brand-red bg-brand-red text-white"
+                      : "border-line bg-paper text-ink2 hover:border-ink/40 hover:text-ink"
+                  }`}
+                  aria-pressed={isActive}
+                >
+                  {yearBlock.year}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="mb-2">
-          <p className="font-mono text-[11px] font-semibold text-brand-red-light tracking-[0.2em] uppercase mb-4 flex items-center gap-3">
-            {activeGallery.year}
-            <span className="block w-8 h-[1px] bg-brand-red/50" />
-          </p>
-          <h2 className="font-display text-[clamp(30px,4vw,48px)] font-extrabold tracking-[-.03em] leading-none">
-            {activeGallery.year}
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {activeGallery.items.map((src, index) => (
             <div
-              key={`${activeGallery.year}-${index}`}
-              className="aspect-[4/3] bg-surface border border-border rounded-xl relative overflow-hidden transition-all duration-300 will-change-transform hover:border-brand-red/30 hover:z-30 hover:scale-[1.28]"
+              key={`${activeGallery.year}-${src}-${index}`}
+              className={`group relative overflow-hidden rounded-2xl bg-ink ${index % 5 === 0 ? "col-span-2 row-span-2 aspect-square" : "aspect-[4/3]"}`}
             >
               <Image
                 src={src}
-                alt={`${activeGallery.year} brCTF gallery image ${index + 1}`}
+                alt={`brCTF ${activeGallery.year}, photo ${index + 1}`}
                 fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                sizes="(max-width: 1024px) 50vw, 25vw"
                 loading="lazy"
               />
             </div>

@@ -1,85 +1,78 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Mail, MessagesSquare, Handshake, Mic } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
-import Pic from "@/public/JCE_9025.jpg"
+import PageHero from "@/components/ngo/PageHero";
+import Eyebrow from "@/components/ngo/Eyebrow";
+import RevealObserver from "@/components/ngo/RevealObserver";
+import { DISCORD_URL, EMAIL } from "@/lib/content";
+import HeroPic from "@/public/JCE_9025.jpg";
 
 export const metadata: Metadata = {
-  title: 'Contact brCTF | Get in Touch with Ghana\'s Premier CTF',
-  description: 'Contact brCTF organizers. Have questions about Ghana\'s premier cybersecurity competition? Reach out to us for sponsorships, partnerships, or inquiries.',
-  keywords: 'contact brCTF, cybersecurity competition contact, Ghana CTF organizers, sponsor brCTF',
+  title: "Contact Us",
+  description: "Get in touch with brCTF about free training, Girls in Cybersecurity, partnerships, sponsorship, or the brCTF 2026 competition.",
 };
 
-export default function Contact() {
+const CHANNELS = [
+  { icon: Mail, title: "General enquiries", text: "Questions about our free training, the competition timeline, or rules.", action: EMAIL, href: `mailto:${EMAIL}` },
+  { icon: Handshake, title: "Partnerships", text: "Fund a cohort, donate equipment, or sponsor brCTF 2026.", action: EMAIL, href: `mailto:${EMAIL}` },
+  { icon: Mic, title: "Speak or teach", text: "Submit your research, run a workshop, or teach a training session.", action: EMAIL, href: `mailto:${EMAIL}` },
+  { icon: MessagesSquare, title: "Community", text: "Chat with learners, mentors, and past competitors.", action: "Join our Discord", href: DISCORD_URL },
+];
 
+export default function Contact() {
   return (
     <>
       <Navbar />
+      <RevealObserver />
 
-      <main className="min-h-screen pt-[140px] pb-[80px]">
-        <section className="px-8 lg:px-[60px] max-w-[1200px] mx-auto mb-16 flex flex-col justify-center min-h-[50vh] relative overflow-hidden">
-          <div className="hero-glow"></div>
+      <main className="bg-cream text-ink">
+        <PageHero
+          eyebrow="Contact us"
+          title={<>Let&apos;s <em className="accent !text-gold">talk.</em></>}
+          intro="Whether you want to learn, teach, partner, or compete, our team would love to hear from you."
+          image={HeroPic}
+        />
 
-          <div className="font-mono text-[11px] font-semibold text-brand-red-light tracking-[0.2em] uppercase mb-7">
-            Get in touch
-          </div>
-
-          <h1 className="font-display text-[clamp(44px,8vw,80px)] lg:text-[clamp(56px,6vw,80px)] font-extrabold leading-[0.95] tracking-[-.04em] mb-6">
-            Let&apos;s <span className="text-brand-red">Talk</span>.
-          </h1>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start mt-6">
-            <div>
-              <p className="text-[18px] font-light text-muted2 max-w-[640px] leading-[1.6] mb-12">
-                Reach out to our team regarding sponsorships, participating, or media inquiries. 
-                We&apos;re here to help forge the defenders of tomorrow.
-              </p>
-              <ContactForm />
-            </div>
-
-            <div className="w-full aspect-[4/3] lg:aspect-auto lg:h-full bg-surface border border-border rounded-2xl relative overflow-hidden group">
-              <Image
-                src={Pic}
-                alt="Friendly behind-the-scenes photo of organizers assisting attendees at a help desk while others network nearby."
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent"></div>
-              <div className="absolute bottom-0 left-0 right-0 p-5 z-10">
-                <p className="font-mono text-[10px] text-muted tracking-[0.1em] uppercase">
-                </p>
+        <section className="px-8 lg:px-[60px] py-[80px] lg:py-[120px]">
+          <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <div className="reveal lg:col-span-5">
+              <Eyebrow>Reach us directly</Eyebrow>
+              <h2 className="font-display text-[clamp(32px,4.2vw,50px)] font-extrabold tracking-[-.03em] leading-[1.02] mb-8">
+                We read every <em className="accent">message.</em>
+              </h2>
+              <div className="flex flex-col gap-3">
+                {CHANNELS.map(({ icon: Icon, title, text, action, href }) => (
+                  <a
+                    key={title}
+                    href={href}
+                    {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex items-start gap-4 bg-paper border border-line rounded-2xl p-5 cursor-none transition-colors duration-200 hover:border-brand-red/40"
+                  >
+                    <span className="w-[44px] h-[44px] shrink-0 rounded-full bg-brand-red-dim text-brand-red flex items-center justify-center transition-colors duration-200 group-hover:bg-brand-red group-hover:text-white">
+                      <Icon className="w-5 h-5" />
+                    </span>
+                    <span>
+                      <span className="block font-display text-[17px] font-bold tracking-[-.01em]">{title}</span>
+                      <span className="block text-[14px] text-ink2 leading-[1.5] mb-1.5">{text}</span>
+                      <span className="block font-mono text-[12px] font-semibold text-brand-red">{action}</span>
+                    </span>
+                  </a>
+                ))}
               </div>
             </div>
-          </div>
-        </section>
 
-        <section className="px-8 lg:px-[60px] py-16 bg-black">
-          <div className="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 bg-surface border border-border rounded-xl flex flex-col gap-4">
-              <h3 className="font-display text-[22px] font-bold tracking-[-.02em]">General</h3>
-              <p className="text-[14px] text-muted2 leading-[1.6]">
-                Questions about the CTF timeline, rules, or platforms.
+            <div className="reveal reveal-delay-1 lg:col-span-7 bg-forest text-white rounded-2xl p-7 sm:p-10 shadow-[0_30px_80px_-30px_rgba(12,43,30,0.7)]">
+              <h3 className="font-display text-[30px] font-extrabold tracking-[-.02em] mb-2">
+                Send us a <em className="accent !text-gold">message</em>
+              </h3>
+              <p className="text-[14px] text-white/70 mb-7">
+                Want to join a free training or become a partner? The{" "}
+                <Link href="/get-involved" className="text-gold underline underline-offset-4 cursor-none">Get Involved</Link> page is the quickest route.
               </p>
-              <a href="mailto:info@brctfghana.com" className="font-mono text-[12px] text-brand-red hover:text-white transition-colors duration-200 mt-2">info@brctfghana.com</a>
-            </div>
-
-            <div className="p-8 bg-surface border border-border rounded-xl flex flex-col gap-4">
-              <h3 className="font-display text-[22px] font-bold tracking-[-.02em]">Sponsorships</h3>
-              <p className="text-[14px] text-muted2 leading-[1.6]">
-                Partner with us to support the ecosystem and hire top talent.
-              </p>
-              <a href="mailto:info@brctfghana.com" className="font-mono text-[12px] text-brand-red hover:text-white transition-colors duration-200 mt-2">info@brctfghana.com</a>
-            </div>
-
-            <div className="p-8 bg-surface border border-border rounded-xl flex flex-col gap-4">
-              <h3 className="font-display text-[22px] font-bold tracking-[-.02em]">Call for Papers</h3>
-              <p className="text-[14px] text-muted2 leading-[1.6]">
-                Submit your research and run technical workshops at the event.
-              </p>
-              <a href="mailto:info@brctfghana.com" className="font-mono text-[12px] text-brand-red hover:text-white transition-colors duration-200 mt-2">info@brctfghana.com</a>
+              <ContactForm />
             </div>
           </div>
         </section>
