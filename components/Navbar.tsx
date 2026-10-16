@@ -31,8 +31,8 @@ const NAV: NavGroup[] = [
   {
     name: "What We Do",
     items: [
-      { name: "Our programmes", href: "/#programmes" },
-      { name: "Women in Cyber", href: "/#women-in-cyber" },
+      { name: "Free training", href: "/#training" },
+      { name: "Girls in Cybersecurity", href: "/#women-in-cyber" },
       { name: "brCTF 2026", href: "/#upcoming-event" },
     ],
   },
@@ -46,6 +46,7 @@ const NAV: NavGroup[] = [
   {
     name: "Get Involved",
     items: [
+      { name: "Join a free training", href: "/#get-involved" },
       { name: "Volunteer & mentor", href: "/#get-involved" },
       { name: "Partner with us", href: "/#get-involved" },
       { name: "Join the community", href: DISCORD_URL, external: true },
@@ -105,7 +106,7 @@ export default function Navbar() {
       {/* Utility bar */}
       <div className="hidden lg:block bg-brand-red text-white">
         <div className="max-w-[1320px] mx-auto h-[36px] px-[60px] flex items-center justify-between text-[13px]">
-          <p className="font-medium">A Ghanaian cybersecurity NGO, building defenders together since 2023.</p>
+          <p className="font-medium">A Ghanaian NGO · Free technology training · Girls in Cybersecurity</p>
           <div className="flex items-center gap-6">
             <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 cursor-none transition-opacity duration-200 hover:opacity-75">
               <Mail className="w-3.5 h-3.5" />

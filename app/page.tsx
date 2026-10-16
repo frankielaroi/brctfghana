@@ -11,18 +11,21 @@ import {
   Briefcase,
   Building2,
   Landmark,
-  HeartHandshake,
-  Trophy,
-  Presentation,
-  Wrench,
-  Flag,
   Handshake,
   Mic,
+  Flag,
   CalendarDays,
-  MapPin,
   Users,
-  Timer,
+  Sparkles,
   ArrowRight,
+  Monitor,
+  Cctv,
+  Fingerprint,
+  Car,
+  SatelliteDish,
+  Drone,
+  ShieldCheck,
+  BadgeCheck,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -36,18 +39,89 @@ import { WebSiteSchema } from "@/app/schema";
 const REGISTER_URL = "https://brctf.africa/";
 
 const HERO_FACTS = [
-  { icon: CalendarDays, badge: "22–24 Oct", label: "Finals, 2026" },
-  { icon: MapPin, badge: "Accra", label: "Kobi's Event Centre" },
+  { icon: BadgeCheck, badge: "100%", label: "Free training, no fees" },
+  { icon: Sparkles, badge: "Girls", label: "In Cybersecurity, our core mission" },
+  { icon: CalendarDays, badge: "22–24 Oct", label: "brCTF 2026 finals, Accra" },
   { icon: Users, badge: "15", label: "Teams in the 2025 finals" },
-  { icon: Timer, badge: "24h", label: "Live competition" },
 ];
 
 const COMMUNITY = [
   { icon: GraduationCap, name: "Students", text: "Learning by doing" },
+  { icon: Sparkles, name: "Girls & Young Women", text: "Leading the way" },
   { icon: Briefcase, name: "Professionals", text: "Sharing what works" },
   { icon: Building2, name: "Industry", text: "Opening doors" },
   { icon: Landmark, name: "Academia & Government", text: "Shaping the future" },
-  { icon: HeartHandshake, name: "Mentors", text: "Lifting others up" },
+];
+
+const GIRLS_PILLARS = [
+  {
+    title: "Learn for free",
+    text: "Every one of our training programmes is open to girls and young women at no cost, from computer basics to cybersecurity.",
+  },
+  {
+    title: "Compete & lead",
+    text: "Inclusive team-building support and room to captain a team, take the stage, and be seen doing it.",
+  },
+  {
+    title: "Mentor & be mentored",
+    text: "Dedicated mentorship sessions that connect newcomers with people who have walked the path.",
+  },
+];
+
+const TRAININGS = [
+  {
+    icon: Monitor,
+    name: "Computer Training",
+    text: "From first keystrokes to confident everyday use: the digital foundation every other skill is built on.",
+  },
+  {
+    icon: Cctv,
+    name: "CCTV Installation",
+    text: "Plan, mount, cable, and configure camera systems that keep homes, shops, and offices safe.",
+  },
+  {
+    icon: Fingerprint,
+    name: "Biometric Device Installation",
+    text: "Install and set up fingerprint and face-recognition systems for access control and attendance.",
+  },
+  {
+    icon: Car,
+    name: "Vehicle Tracking",
+    text: "Fit, configure, and monitor GPS tracking devices for private cars and commercial fleets.",
+  },
+  {
+    icon: SatelliteDish,
+    name: "Satellite Installation",
+    text: "Align dishes, run cabling, and commission satellite TV and internet connections.",
+  },
+  {
+    icon: Drone,
+    name: "Drone Pilot Training",
+    text: "Learn to fly safely and confidently, with the skills behind aerial photography, survey, and mapping.",
+  },
+  {
+    icon: ShieldCheck,
+    name: "Cybersecurity & Ethical Hacking",
+    text: "Hands-on challenges in web security, cryptography, forensics, and networks, the skills our competition is built on.",
+  },
+];
+
+const STORY = [
+  {
+    year: "2023",
+    title: "It started with a competition",
+    text: "Break the Code: Capture the Flag began as a 24-hour hacking competition, held every October during National Cybersecurity Awareness Month.",
+  },
+  {
+    year: "2025",
+    title: "It grew into a movement",
+    text: "A national conference, fifteen finalist teams, and the Cyber Security Authority of Ghana as institutional partner, with government, industry, and academia on one stage.",
+  },
+  {
+    year: "Today",
+    title: "Now we open the doors to everyone",
+    text: "Free, hands-on training in the practical skills Ghana runs on, with girls and young women at the heart of everything we do.",
+  },
 ];
 
 const EVENT_DAYS = [
@@ -58,47 +132,24 @@ const EVENT_DAYS = [
 
 const VALUES = [
   {
-    name: "Collaboration",
-    text: "Academia, industry, and public institutions solve problems side by side. Sponsors, mentors, and partner organisations are part of the community, not spectators.",
-  },
-  {
     name: "Inclusion",
-    text: "Students, professionals, and career-switchers are all welcome, and we actively create space for women to compete, lead, and mentor.",
+    text: "Girls and young women first, and everyone welcome: students, professionals, and career-switchers learn side by side.",
   },
   {
-    name: "Excellence",
-    text: "Each edition builds on the last to raise standards, challenge complexity, and the participant experience.",
+    name: "Access",
+    text: "Our training is free. Cost should never decide who gets to build Ghana's digital future.",
+  },
+  {
+    name: "Collaboration",
+    text: "Academia, industry, and public institutions solve problems together. Partners are part of the community, not spectators.",
   },
   {
     name: "Practice",
-    text: "Realistic scenarios and hands-on learning that translate directly to job readiness.",
+    text: "Realistic scenarios and hands-on learning that translate directly into jobs and livelihoods.",
   },
   {
-    name: "Community",
-    text: "We encourage knowledge sharing between participants, mentors, and industry professionals long after the scoreboard closes.",
-  },
-];
-
-const PROGRAMMES = [
-  {
-    icon: Trophy,
-    name: "The 24-hour competition",
-    text: "Teams qualify online, then meet in person for a live Capture the Flag: Boot2Root challenges, Red vs Blue attack-and-detect rounds, and forensics and mobile puzzles.",
-  },
-  {
-    icon: Presentation,
-    name: "The cyber conference",
-    text: "Keynotes, policy panels, and technical lightning talks that put government, industry, academia, and civil society in the same room.",
-  },
-  {
-    icon: Wrench,
-    name: "Training labs & workshops",
-    text: "Hands-on technical sessions planned alongside the 2026 competition, so people leave with skills they can use on Monday.",
-  },
-  {
-    icon: Briefcase,
-    name: "Job fair & exhibitions",
-    text: "A cyber job fair and industry exhibitions planned for 2026, where partner organisations meet emerging talent face to face.",
+    name: "Excellence",
+    text: "Each edition and every programme builds on the last, raising the standard every year.",
   },
 ];
 
@@ -148,14 +199,19 @@ const CHAMPIONS = [
 
 const WAYS_IN = [
   {
+    icon: GraduationCap,
+    name: "Join a Free Training",
+    text: "Tell us which programme you want to take. Girls and young women are especially encouraged to apply.",
+  },
+  {
     icon: Handshake,
     name: "Partner & Sponsor",
-    text: "Stand with us as an organisation and invest in Ghana's next generation of defenders.",
+    text: "Fund a training cohort, donate equipment, or stand with us at brCTF 2026.",
   },
   {
     icon: Mic,
     name: "Volunteer & Mentor",
-    text: "Serve as a mentor, judge, or technical adviser, or lead a talk or workshop.",
+    text: "Teach a class, mentor a learner, or serve as a judge or technical adviser.",
   },
   {
     icon: Flag,
@@ -238,38 +294,41 @@ export default function Home() {
 
         <div className="relative max-w-[1200px] mx-auto w-full grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-14 lg:gap-16 items-center">
           <div>
-            <div className="font-mono text-[11px] font-semibold text-gold tracking-[0.2em] uppercase mb-7 flex items-center gap-3 opacity-0 animate-[fadeUp_0.8s_0.2s_forwards]">
+            <div className="font-mono text-[11px] font-semibold text-gold tracking-[0.2em] uppercase mb-7 flex flex-wrap items-center gap-x-3 gap-y-1 opacity-0 animate-[fadeUp_0.8s_0.2s_forwards]">
               <span className="block w-8 h-[1px] bg-gold/60"></span>
-              brCTF
+              A Ghanaian NGO
               <span className="text-white/40">·</span>
-              Break the Code
+              Free training
+              <span className="text-white/40">·</span>
+              Girls in Cyber
             </div>
 
             <h1 className="font-display text-[clamp(44px,6.6vw,84px)] font-extrabold leading-[0.98] tracking-[-.04em] mb-6">
-              <span className="line-mask"><span className="line-inner">Together, we secure</span></span>
-              <span className="line-mask"><span className="line-inner [animation-delay:0.35s]">Ghana&apos;s digital <em className="accent !text-gold">future.</em></span></span>
+              <span className="line-mask"><span className="line-inner">Free skills.</span></span>
+              <span className="line-mask"><span className="line-inner [animation-delay:0.2s]">Open doors.</span></span>
+              <span className="line-mask"><span className="line-inner [animation-delay:0.4s]">A <em className="accent !text-gold">safer</em> Ghana.</span></span>
             </h1>
 
-            <p className="font-serif italic text-[clamp(22px,2.6vw,32px)] text-white/85 leading-[1.2] max-w-[520px] mb-6 opacity-0 animate-[fadeUp_0.8s_0.55s_forwards]">
+            <p className="font-serif italic text-[clamp(22px,2.6vw,32px)] text-white/85 leading-[1.2] max-w-[540px] mb-6 opacity-0 animate-[fadeUp_0.8s_0.7s_forwards]">
               No one secures a nation alone.
             </p>
 
-            <p className="text-[16px] font-light text-white/70 max-w-[540px] leading-[1.7] mb-10 opacity-0 animate-[fadeUp_0.8s_0.65s_forwards]">
-              brCTF is a community-driven NGO uniting students, professionals, industry, and public institutions to identify, train, and empower Ghana&apos;s next generation of cybersecurity professionals. Every October, we bring them into one room.
+            <p className="text-[16px] font-light text-white/75 max-w-[560px] leading-[1.7] mb-10 opacity-0 animate-[fadeUp_0.8s_0.8s_forwards]">
+              brCTF is a Ghanaian NGO giving young people free, hands-on training in the skills the country runs on, from computers and CCTV to drones, satellites, and cybersecurity. Girls and young women are at the heart of everything we do.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 opacity-0 animate-[fadeUp_0.8s_0.8s_forwards]">
-              <a href="#get-involved" className="btn-primary">
-                <HeartHandshake className="w-4 h-4" />
-                Partner With Us
+            <div className="flex flex-wrap items-center gap-4 opacity-0 animate-[fadeUp_0.8s_0.9s_forwards]">
+              <a href="#training" className="btn-primary">
+                <GraduationCap className="w-4 h-4" />
+                Explore Free Training
               </a>
-              <a href="#about" className="btn-ghost !text-white/80 !border-white/25 hover:!border-white/60">Our Mission</a>
+              <a href="#get-involved" className="btn-ghost !text-white/80 !border-white/25 hover:!border-white/60">Partner With Us</a>
             </div>
           </div>
 
-          <div className="bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-2xl p-7 sm:p-9 opacity-0 animate-[fadeUp_0.8s_0.9s_forwards]">
+          <div className="bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-2xl p-7 sm:p-9 opacity-0 animate-[fadeUp_0.8s_1s_forwards]">
             <p className="font-mono text-[10px] text-gold tracking-[0.18em] uppercase mb-4">
-              4th Annual Finals begin in
+              brCTF 2026 finals begin in
             </p>
 
             <div className="flex gap-3 sm:gap-4 mb-7">
@@ -287,7 +346,7 @@ export default function Home() {
             </div>
 
             <h2 className="font-display text-[24px] sm:text-[28px] font-bold leading-[1.2] tracking-[-.02em] mb-7">
-              One arena for Ghana&apos;s entire cyber community.
+              Training that costs nothing. A future that&apos;s priceless.
             </h2>
 
             <ul className="flex flex-col gap-4">
@@ -296,7 +355,7 @@ export default function Home() {
                   <span className="w-[42px] h-[42px] shrink-0 rounded-[10px] bg-white/10 border border-white/15 text-gold flex items-center justify-center">
                     <Icon className="w-[18px] h-[18px]" />
                   </span>
-                  <span className="font-display text-[17px] font-bold tracking-[-.01em]">{badge}</span>
+                  <span className="font-display text-[17px] font-bold tracking-[-.01em] shrink-0">{badge}</span>
                   <span className="text-[14px] text-white/60">{label}</span>
                 </li>
               ))}
@@ -325,6 +384,222 @@ export default function Home() {
         </div>
       </section>
 
+      {/* GIRLS IN CYBERSECURITY: CORE MISSION */}
+      <section id="women-in-cyber" className={`relative bg-forest text-white overflow-hidden ${SCROLL_MT}`}>
+        <Image
+          src={WomenInTech}
+          alt="Two women at brCTF 2025, one presenting the other with a trophy on stage."
+          fill
+          placeholder="blur"
+          className="object-cover object-[50%_22%] kenburns"
+          sizes="100vw"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/80 to-forest/10"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-forest/80 via-transparent to-transparent"></div>
+
+        <div className="relative max-w-[1200px] mx-auto px-8 lg:px-[60px] min-h-[760px] lg:min-h-[860px] flex flex-col justify-end pt-[260px] pb-[64px] lg:pb-[80px]">
+          <div className="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-10 lg:mb-14">
+            <div className="lg:col-span-8">
+              <Eyebrow onDark>Our core mission</Eyebrow>
+              <h2 className="font-display text-[clamp(52px,8.4vw,120px)] font-extrabold tracking-[-.045em] leading-[0.92] mb-6">
+                Girls in <em className="accent !text-gold">Cybersecurity.</em>
+              </h2>
+              <p className="font-serif italic text-[clamp(22px,2.6vw,32px)] text-white/90 leading-[1.25] max-w-[640px] mb-5">
+                Ghana cannot be defended by half its talent.
+              </p>
+              <p className="text-[17px] text-white/80 leading-[1.65] max-w-[620px]">
+                Girls in Cybersecurity is not a side project. It is the reason we exist. We put girls and young women at the centre of our free training, our competition, and our stage, and we will not stop until the room looks like Ghana.
+              </p>
+            </div>
+            <div className="lg:col-span-4 flex lg:justify-end">
+              <a href="#get-involved" className="btn-primary">
+                Join Girls in Cyber →
+              </a>
+            </div>
+          </div>
+
+          <p className="reveal font-mono text-[11px] font-semibold text-gold tracking-[0.14em] uppercase mb-6">
+            At brCTF 2025, a Most Valuable Player award went to the top female competitor.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-white/25">
+            {GIRLS_PILLARS.map(({ title, text }, i) => (
+              <div key={title} className={`reveal ${i ? `reveal-delay-${i}` : ""} pt-6 pb-2 md:pr-8 ${i ? "md:border-l md:border-white/25 md:pl-8" : ""}`}>
+                <p className="font-display text-[24px] font-bold tracking-[-.02em] mb-2.5">
+                  <span className="font-serif italic font-normal text-gold mr-2">0{i + 1}</span>
+                  {title}
+                </p>
+                <p className="text-[15px] text-white/75 leading-[1.6]">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FREE TRAINING */}
+      <section id="training" className={`py-[80px] lg:py-[120px] px-8 lg:px-[60px] bg-cream text-ink ${SCROLL_MT}`}>
+        <span id="programmes" className={`block ${SCROLL_MT}`}></span>
+        <div className="max-w-[1200px] mx-auto">
+          <div className="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12 lg:mb-14">
+            <div className="lg:col-span-7">
+              <Eyebrow>Free hands-on training</Eyebrow>
+              <h2 className="font-display text-[clamp(36px,5.4vw,68px)] font-extrabold tracking-[-.035em] leading-[0.98]">
+                Skills that pay.<br />Training that&apos;s <em className="accent">free.</em>
+              </h2>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-[17px] text-ink2 leading-[1.7] mb-5">
+                Practical, job-ready skills taught hands-on, at no cost to learners. The kind of skills that start a business, land a job, and keep a community safe.
+              </p>
+              <p className="inline-flex items-center gap-2 rounded-full bg-forest text-white px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.14em] uppercase">
+                <BadgeCheck className="w-4 h-4 text-gold" />
+                Every programme is free
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {TRAININGS.map(({ icon: Icon, name, text }, i) => (
+              <div key={name} className={`reveal ${i % 4 ? `reveal-delay-${i % 4}` : ""} group relative bg-paper border border-line rounded-2xl p-7 flex flex-col hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(23,19,15,0.4)]`}>
+                <span className="absolute top-6 right-6 rounded-full bg-gold/20 text-ink px-2.5 py-1 font-mono text-[9px] font-semibold tracking-[0.14em] uppercase">Free</span>
+                <span className="w-[52px] h-[52px] rounded-full bg-brand-red-dim text-brand-red flex items-center justify-center mb-7 transition-colors duration-300 group-hover:bg-brand-red group-hover:text-white">
+                  <Icon className="w-[22px] h-[22px]" />
+                </span>
+                <h3 className="font-display text-[20px] font-bold tracking-[-.02em] leading-[1.15] mb-3">{name}</h3>
+                <p className="text-[15px] text-ink2 leading-[1.6]">{text}</p>
+              </div>
+            ))}
+
+            <a href="#get-involved" className="reveal reveal-delay-3 group bg-forest text-white rounded-2xl p-7 flex flex-col justify-between min-h-[240px] cursor-none hover:-translate-y-1">
+              <p className="font-mono text-[10px] font-semibold text-gold tracking-[0.18em] uppercase">Places are limited</p>
+              <p className="font-display text-[26px] font-extrabold tracking-[-.02em] leading-[1.1] flex items-end justify-between gap-4">
+                Register your interest
+                <ArrowRight className="w-6 h-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* OUR STORY + ABOUT */}
+      <section id="about" className={`py-[80px] lg:py-[120px] px-8 lg:px-[60px] bg-paper text-ink ${SCROLL_MT}`}>
+        <div className="max-w-[1200px] mx-auto">
+          <div className="reveal mb-12 lg:mb-16">
+            <Eyebrow>Our story</Eyebrow>
+            <h2 className="font-display text-[clamp(36px,5vw,60px)] font-extrabold tracking-[-.03em] leading-none">
+              From a competition to a <em className="accent">movement.</em>
+            </h2>
+          </div>
+
+          <ol className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-16 lg:mb-24 list-none">
+            {STORY.map(({ year, title, text }, i) => (
+              <li key={year} className={`reveal ${i ? `reveal-delay-${i}` : ""} relative bg-cream rounded-2xl p-8 ${i === STORY.length - 1 ? "bg-forest text-white" : ""}`}>
+                <p className={`font-serif italic text-[48px] leading-none mb-6 ${i === STORY.length - 1 ? "text-gold" : "text-brand-red"}`}>{year}</p>
+                <h3 className="font-display text-[22px] font-bold tracking-[-.02em] leading-[1.15] mb-3">{title}</h3>
+                <p className={`text-[15px] leading-[1.65] ${i === STORY.length - 1 ? "text-white/75" : "text-ink2"}`}>{text}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+            <div className="reveal">
+              <Eyebrow>About us</Eyebrow>
+              <h2 className="font-display text-[clamp(32px,4.4vw,52px)] font-extrabold tracking-[-.03em] leading-none mb-6">
+                A community built on <em className="accent">collaboration.</em>
+              </h2>
+              <p className="text-[17px] text-ink2 leading-[1.7] mb-9">
+                brCTF was created to identify, train, and empower Ghana&apos;s next generation of technology and cybersecurity professionals. We bring students, professionals, industry, and public institutions together, and we make sure the door is open to everyone, whatever they can afford.
+              </p>
+
+              <div className="flex flex-wrap gap-2.5 mb-5">
+                {VALUES.map((value, i) => (
+                  <button
+                    key={value.name}
+                    type="button"
+                    onClick={() => setActiveValue(i)}
+                    aria-pressed={activeValue === i}
+                    className={`font-mono text-[11px] font-semibold tracking-[0.12em] uppercase px-4 py-2.5 rounded-md border cursor-none transition-colors duration-200 ${
+                      activeValue === i
+                        ? "bg-brand-red border-brand-red text-white"
+                        : "border-line text-ink2 hover:text-ink hover:border-ink/40"
+                    }`}
+                  >
+                    {value.name}
+                  </button>
+                ))}
+              </div>
+              <div role="status" className="bg-cream border-l-[3px] border-brand-red rounded-r-xl p-6 min-h-[120px]">
+                <p className="font-mono text-[10px] font-semibold text-brand-red tracking-[0.18em] uppercase mb-2.5">Our value</p>
+                <p className="text-[15px] text-ink2 leading-[1.65]">{VALUES[activeValue].text}</p>
+              </div>
+
+              <Link href="/about" className="btn-outline mt-9">More About Us →</Link>
+            </div>
+
+            <div className="reveal reveal-delay-1 flex flex-col gap-5">
+              <div className="bg-forest text-white p-8 sm:p-10 rounded-2xl relative overflow-hidden">
+                <div className="absolute right-8 -top-6 font-serif text-[220px] text-white/[0.07] leading-none select-none pointer-events-none">
+                  &quot;
+                </div>
+                <p className="font-serif italic text-[26px] sm:text-[30px] leading-[1.3] relative">
+                  &quot;brCTF is more than just a competition. It is a movement to strengthen Ghana&apos;s cybersecurity future.&quot;
+                </p>
+                <p className="font-mono text-[11px] text-gold mt-5 tracking-[0.1em] uppercase">
+                  brCTF Organising Team
+                </p>
+              </div>
+
+              <div className="bg-cream rounded-2xl p-8">
+                <p className="font-mono text-[10px] font-semibold text-brand-red tracking-[0.18em] uppercase mb-3">Our mission</p>
+                <p className="text-[15px] text-ink2 leading-[1.65]">
+                  To empower individuals with practical cybersecurity skills and create opportunities for growth, innovation, and collaboration within Ghana&apos;s technology landscape.
+                </p>
+              </div>
+
+              <div className="bg-cream rounded-2xl p-8">
+                <p className="font-mono text-[10px] font-semibold text-brand-red tracking-[0.18em] uppercase mb-3">Our vision</p>
+                <p className="text-[15px] text-ink2 leading-[1.65]">
+                  To establish Ghana as a leading hub for cybersecurity excellence in Africa by continuously developing skilled professionals capable of securing modern digital infrastructure.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CORE OBJECTIVES */}
+      <section id="objectives" className={`py-[80px] lg:py-[120px] px-8 lg:px-[60px] bg-forest ${SCROLL_MT}`}>
+        <div className="max-w-[1200px] mx-auto">
+          <div className="reveal">
+            <Eyebrow onDark>What we stand for</Eyebrow>
+            <h2 className="font-display text-[clamp(36px,5vw,60px)] font-extrabold tracking-[-.03em] leading-none mb-5">
+              Our Core <em className="accent !text-gold">Objectives</em>
+            </h2>
+            <p className="text-[17px] font-light text-white/70 max-w-[560px] leading-[1.7] mb-14">
+              Five goals guide every programme we run and every learner we welcome.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {OBJECTIVES.map(({ title, text }, i) => (
+              <div key={title} className={`bg-forest2 border border-white/10 rounded-2xl p-8 relative overflow-hidden hover:-translate-y-1 hover:border-gold/40 reveal ${i ? `reveal-delay-${Math.min(i, 4)}` : ""}`}>
+                <p className="font-serif italic text-[56px] text-gold leading-none mb-6">0{i + 1}</p>
+                <h3 className="font-display text-[22px] font-bold mb-3 tracking-[-.02em]">{title}</h3>
+                <p className="text-[15px] text-white/70 leading-[1.65]">{text}</p>
+              </div>
+            ))}
+            <Link href="/about" className="reveal reveal-delay-4 group bg-gold text-ink rounded-2xl p-8 flex flex-col justify-between min-h-[220px] cursor-none hover:-translate-y-1">
+              <p className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase">Our story</p>
+              <p className="font-display text-[26px] font-extrabold tracking-[-.02em] leading-[1.1] flex items-end justify-between gap-4">
+                See how it all started
+                <ArrowRight className="w-6 h-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
+              </p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* UPCOMING PROGRAMME */}
       <section id="upcoming-event" className={`py-[80px] lg:py-[110px] px-8 lg:px-[60px] bg-cream text-ink ${SCROLL_MT}`}>
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -342,7 +617,7 @@ export default function Home() {
           </div>
 
           <div className="reveal reveal-delay-1">
-            <Eyebrow>Upcoming Programme</Eyebrow>
+            <Eyebrow>Our flagship event</Eyebrow>
             <h2 className="font-display text-[clamp(34px,4.5vw,54px)] font-extrabold tracking-[-.03em] leading-[1.02] mb-4">
               brCTF 2026: The <em className="accent">Black Star</em> Edition
             </h2>
@@ -372,138 +647,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ABOUT */}
-      <section id="about" className={`py-[80px] lg:py-[120px] px-8 lg:px-[60px] bg-paper text-ink ${SCROLL_MT}`}>
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          <div className="reveal">
-            <Eyebrow>About Us</Eyebrow>
-            <h2 className="font-display text-[clamp(36px,5vw,60px)] font-extrabold tracking-[-.03em] leading-none mb-6">
-              A community built on <em className="accent">collaboration.</em>
-            </h2>
-            <p className="text-[17px] text-ink2 leading-[1.7] mb-9">
-              Break the Code: Capture the Flag began in 2023 as a pioneering initiative to identify, train, and empower Ghana&apos;s next generation of cybersecurity professionals. Held every October during National Cybersecurity Awareness Month, it has grown into a national movement for skills development, community building, and talent discovery.
-            </p>
-
-            <div className="flex flex-wrap gap-2.5 mb-5">
-              {VALUES.map((value, i) => (
-                <button
-                  key={value.name}
-                  type="button"
-                  onClick={() => setActiveValue(i)}
-                  aria-pressed={activeValue === i}
-                  className={`font-mono text-[11px] font-semibold tracking-[0.12em] uppercase px-4 py-2.5 rounded-md border cursor-none transition-colors duration-200 ${
-                    activeValue === i
-                      ? "bg-brand-red border-brand-red text-white"
-                      : "border-line text-ink2 hover:text-ink hover:border-ink/40"
-                  }`}
-                >
-                  {value.name}
-                </button>
-              ))}
-            </div>
-            <div role="status" className="bg-cream border-l-[3px] border-brand-red rounded-r-xl p-6 min-h-[132px]">
-              <p className="font-mono text-[10px] font-semibold text-brand-red tracking-[0.18em] uppercase mb-2.5">Our Value</p>
-              <p className="text-[15px] text-ink2 leading-[1.65]">{VALUES[activeValue].text}</p>
-            </div>
-
-            <Link href="/about" className="btn-outline mt-9">More About Us →</Link>
-          </div>
-
-          <div className="reveal reveal-delay-1 flex flex-col gap-5">
-            <div className="bg-forest text-white p-8 sm:p-10 rounded-2xl relative overflow-hidden">
-              <div className="absolute right-8 -top-6 font-serif text-[220px] text-white/[0.07] leading-none select-none pointer-events-none">
-                &quot;
-              </div>
-              <p className="font-serif italic text-[26px] sm:text-[30px] leading-[1.3] relative">
-                &quot;brCTF is more than just a competition. It is a movement to strengthen Ghana&apos;s cybersecurity future.&quot;
-              </p>
-              <p className="font-mono text-[11px] text-gold mt-5 tracking-[0.1em] uppercase">
-                brCTF Organising Team
-              </p>
-            </div>
-
-            <div className="bg-cream rounded-2xl p-8">
-              <p className="font-mono text-[10px] font-semibold text-brand-red tracking-[0.18em] uppercase mb-3">Our Mission</p>
-              <p className="text-[15px] text-ink2 leading-[1.65]">
-                To empower individuals with practical cybersecurity skills and create opportunities for growth, innovation, and collaboration within Ghana&apos;s technology landscape.
-              </p>
-            </div>
-
-            <div className="bg-cream rounded-2xl p-8">
-              <p className="font-mono text-[10px] font-semibold text-brand-red tracking-[0.18em] uppercase mb-3">Our Vision</p>
-              <p className="text-[15px] text-ink2 leading-[1.65]">
-                To establish Ghana as a leading hub for cybersecurity excellence in Africa by continuously developing skilled professionals capable of securing modern digital infrastructure.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* WHAT WE DO */}
-      <section id="programmes" className={`py-[80px] lg:py-[120px] px-8 lg:px-[60px] bg-cream text-ink ${SCROLL_MT}`}>
-        <div className="max-w-[1200px] mx-auto">
-          <div className="reveal mb-12 lg:mb-14">
-            <Eyebrow>What We Do</Eyebrow>
-            <h2 className="font-display text-[clamp(36px,5vw,60px)] font-extrabold tracking-[-.03em] leading-none mb-5">
-              More than a <em className="accent">competition.</em>
-            </h2>
-            <p className="text-[17px] text-ink2 max-w-[560px] leading-[1.7]">
-              Each edition is built around four things, all of them designed to bring people together.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {PROGRAMMES.map(({ icon: Icon, name, text }, i) => (
-              <div key={name} className={`reveal ${i ? `reveal-delay-${i}` : ""} bg-paper border border-line rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(23,19,15,0.4)]`}>
-                <span className="w-[48px] h-[48px] rounded-full bg-brand-red-dim text-brand-red flex items-center justify-center mb-7">
-                  <Icon className="w-5 h-5" />
-                </span>
-                <h3 className="font-display text-[21px] font-bold tracking-[-.02em] leading-[1.15] mb-3">{name}</h3>
-                <p className="text-[15px] text-ink2 leading-[1.6]">{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CORE OBJECTIVES */}
-      <section id="objectives" className={`py-[80px] lg:py-[120px] px-8 lg:px-[60px] bg-forest ${SCROLL_MT}`}>
-        <div className="max-w-[1200px] mx-auto">
-          <div className="reveal">
-            <Eyebrow onDark>What We Stand For</Eyebrow>
-            <h2 className="font-display text-[clamp(36px,5vw,60px)] font-extrabold tracking-[-.03em] leading-none mb-5">
-              Our Core <em className="accent !text-gold">Objectives</em>
-            </h2>
-            <p className="text-[17px] font-light text-white/70 max-w-[560px] leading-[1.7] mb-14">
-              Five goals guide every programme we run and every team we bring into the arena.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {OBJECTIVES.map(({ title, text }, i) => (
-              <div key={title} className={`bg-forest2 border border-white/10 rounded-2xl p-8 relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-gold/40 reveal ${i ? `reveal-delay-${Math.min(i, 4)}` : ""}`}>
-                <p className="font-serif italic text-[56px] text-gold leading-none mb-6">0{i + 1}</p>
-                <h3 className="font-display text-[22px] font-bold mb-3 tracking-[-.02em]">{title}</h3>
-                <p className="text-[15px] text-white/70 leading-[1.65]">{text}</p>
-              </div>
-            ))}
-            <Link href="/about" className="reveal reveal-delay-4 group bg-gold text-ink rounded-2xl p-8 flex flex-col justify-between min-h-[220px] cursor-none transition-all duration-300 hover:-translate-y-1">
-              <p className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase">Our story</p>
-              <p className="font-display text-[26px] font-extrabold tracking-[-.02em] leading-[1.1] flex items-end justify-between gap-4">
-                See how it all started
-                <ArrowRight className="w-6 h-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
-              </p>
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* IMPACT */}
-      <section id="champions" className={`py-[80px] lg:py-[120px] px-8 lg:px-[60px] bg-cream text-ink ${SCROLL_MT}`}>
+      <section id="champions" className={`py-[80px] lg:py-[120px] px-8 lg:px-[60px] bg-paper text-ink ${SCROLL_MT}`}>
         <div className="max-w-[1200px] mx-auto">
           <div className="reveal mb-10 lg:mb-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
             <div>
-              <Eyebrow>Our Impact</Eyebrow>
+              <Eyebrow>Our impact</Eyebrow>
               <h2 className="font-display text-[clamp(36px,5vw,60px)] font-extrabold tracking-[-.03em] leading-none">
                 Talent we&apos;ve <em className="accent">celebrated</em>
               </h2>
@@ -514,7 +663,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr_1fr] gap-5">
-            <div className="reveal relative min-h-[380px] lg:min-h-[480px] rounded-2xl overflow-hidden bg-ink text-white group">
+            <div className="reveal relative min-h-[380px] lg:min-h-[480px] rounded-2xl overflow-hidden bg-ink text-white">
               <Image
                 src={featured.src}
                 alt={featured.alt}
@@ -534,7 +683,7 @@ export default function Home() {
             </div>
 
             {pastChampions.map((winner, i) => (
-              <div key={winner.year} className={`reveal reveal-delay-${i + 1} flex flex-col rounded-2xl overflow-hidden bg-paper border border-line transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(23,19,15,0.4)]`}>
+              <div key={winner.year} className={`reveal reveal-delay-${i + 1} flex flex-col rounded-2xl overflow-hidden bg-cream border border-line hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(23,19,15,0.4)]`}>
                 <div className="relative aspect-[4/3] lg:aspect-auto lg:flex-1 overflow-hidden">
                   <Image
                     src={winner.src}
@@ -554,7 +703,7 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="reveal mt-5 bg-paper border border-line rounded-2xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <div className="reveal mt-5 bg-cream border border-line rounded-2xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             <div className="lg:col-span-5">
               <p className="font-mono text-[10px] font-semibold text-brand-red tracking-[0.18em] uppercase mb-4">Last year · 23–25 October 2025</p>
               <h3 className="font-display text-[clamp(28px,3.4vw,42px)] font-extrabold tracking-[-.03em] leading-[1.05]">
@@ -576,48 +725,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WOMEN IN CYBER */}
-      <section id="women-in-cyber" className={`py-[80px] lg:py-[120px] px-8 lg:px-[60px] bg-paper text-ink ${SCROLL_MT}`}>
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="reveal">
-            <Eyebrow>Diversity & Inclusion</Eyebrow>
-            <h2 className="font-display text-[clamp(36px,5vw,60px)] font-extrabold tracking-[-.03em] leading-none mb-5">
-              Women in <em className="accent">Cyber.</em>
-            </h2>
-            <p className="text-[17px] text-ink2 max-w-[560px] leading-[1.7] mb-6">
-              brCTF is committed to closing the gender gap in cybersecurity. We actively create space for women to compete, lead, and mentor the next generation of Ghana&apos;s digital defenders.
-            </p>
-            <p className="text-[15px] text-ink2 leading-[1.65] mb-8">
-              From dedicated mentorship sessions to inclusive team-building support, we believe diverse perspectives make our security community stronger. At brCTF 2025, a Most Valuable Player award went to the top female competitor.
-            </p>
-            <a href="#get-involved" className="btn-primary">Join the Movement →</a>
-          </div>
-
-          <div className="reveal reveal-delay-1 relative aspect-[4/3] rounded-2xl overflow-hidden shadow-[0_30px_80px_-30px_rgba(23,19,15,0.45)]">
-            <Image
-              src={WomenInTech}
-              alt="Two women at brCTF 2025, one presenting the other with a trophy on stage."
-              fill
-              className="object-cover settle"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-            <p className="absolute bottom-6 left-6 font-mono text-[10px] text-white/80 tracking-[0.1em] uppercase">brCTF 2025</p>
-          </div>
-        </div>
-      </section>
-
       {/* GET INVOLVED */}
       <section id="get-involved" className={`py-[80px] lg:py-[120px] px-8 lg:px-[60px] bg-cream text-ink ${SCROLL_MT}`}>
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div className="reveal">
-            <Eyebrow>Get Involved</Eyebrow>
+            <Eyebrow>Get involved</Eyebrow>
             <h2 className="font-display text-[clamp(36px,5vw,60px)] font-extrabold tracking-[-.03em] leading-none mb-5">
               We are stronger <em className="accent">together.</em>
             </h2>
             <p className="text-[17px] text-ink2 max-w-[520px] leading-[1.7] mb-9">
-              We invite government institutions, private firms, and individuals to stand with us. Choose how you&apos;d like to be part of it.
+              Learn with us, teach with us, or fund the next cohort. Every free place in a classroom starts with someone who decided to show up.
             </p>
 
             <div className="flex flex-col gap-3">

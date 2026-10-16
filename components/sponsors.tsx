@@ -13,6 +13,8 @@ const SPONSORS = [
     { name: "OOSec", logoSrc: "/Logos/OOSEC-LOGO-TRANSPARENT-DARK (1).png", href: "#" },
     { name: "Resolve System Limited", logoSrc: "/Logos/Resolve Systems Limited.jpg", href: "#" },
     { name :"Dynamic Data Solutions", logoSrc: "/Logos/DDS.png", href: "#" },
+    { name: "OffSec", logoSrc: "/Logos/OffSec_Tagline_White_Text.png", href: "https://www.offsec.com/" },
+    { name: "echoCTF", logoSrc: "", href: "https://echoctf.red/" },
 ];
 
 function LogoPlaceholder({ name }: { name: string }) {
@@ -63,6 +65,7 @@ export default function Sponsors() {
                             {[...SPONSORS, ...SPONSORS].map((sponsor, index) => (
                                 <a
                                     key={`${sponsor.name}-${index}`}
+                                    href={sponsor.href !== "#" ? sponsor.href : undefined}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="group shrink-0 w-[220px] h-[82px] bg-black border border-border rounded-lg px-3 py-2.5 flex items-center gap-3 transition-colors duration-300 hover:border-brand-red/40"

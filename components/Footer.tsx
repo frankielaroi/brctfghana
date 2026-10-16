@@ -11,7 +11,7 @@ export default function Footer() {
               <Image src="/brctf-logo.png" alt="brCTF Logo" width={120} height={60} className="object-contain" />
             </div>
             <p className="text-[14px] text-muted leading-[1.6]">
-              brCTF (Break the Code: Capture the Flag) is a Ghanaian cybersecurity NGO and community, bringing people together to forge the digital defenders of tomorrow since 2023.
+              brCTF (Break the Code: Capture the Flag) is a Ghanaian NGO offering free, hands-on technology and cybersecurity training, with girls and young women at the heart of our mission.
             </p>
             <p className="text-[14px] text-muted2 mt-5">
               <a href="mailto:info@brctfghana.com" className="nav-link-hover">info@brctfghana.com</a>
