@@ -52,8 +52,11 @@ const galleryByYear = [
       "/events/2025/second.jpg",
       "/events/2025/third.jpg",
       "https://vmduewscwfejlkfouqhn.supabase.co/storage/v1/object/public/testing/IMG_0596.jpg",
-      
     ],
+  },
+  {
+    year: "2026",
+    items: Array.from({ length: 16 }, (_, i) => `/events/2026/event-${String(i + 1).padStart(2, "0")}.jpg`),
   },
 ];
 

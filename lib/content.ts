@@ -101,7 +101,7 @@ export const STORY = [
   {
     year: "Today",
     title: "Now we open the doors to everyone",
-    text: "Free, hands-on training in the practical skills Ghana runs on, with girls and young women at the heart of everything we do.",
+    text: "After the Black Star Edition in October 2026, we offer free, hands-on training in the practical skills Ghana runs on, with girls and young women at the heart of everything we do.",
   },
 ];
 
@@ -124,7 +124,7 @@ export const TIMELINE = [
   {
     year: "2026",
     title: "The Black Star Edition, and free training for all",
-    text: "brCTF grows from a competition into an NGO: free hands-on training in practical technology skills, with Girls in Cybersecurity as our core mission.",
+    text: "The Black Star Edition took over Kobi's Event Centre, Accra, in October with a conference, a job fair, and a 24-hour final. brCTF also grows from a competition into an NGO, with free hands-on training and Girls in Cybersecurity as our core mission.",
   },
 ];
 
@@ -261,6 +261,7 @@ export const SPONSORS = [
     { name: "OOSec", logoSrc: "/Logos/OOSEC-LOGO-TRANSPARENT-DARK (1).png", href: "#" },
     { name: "Resolve System Limited", logoSrc: "/Logos/Resolve Systems Limited.jpg", href: "#" },
     { name: "Dynamic Data Solutions", logoSrc: "/Logos/DDS.png", href: "#" },
+    { name: "Rev Autos", logoSrc: "/Logos/RevAutos.png", href: "https://www.revautosgh.com" },
     { name: "OffSec", logoSrc: "/Logos/OffSec_Tagline_White_Text.png", href: "https://www.offsec.com/" },
     { name: "echoCTF", logoSrc: "", href: "https://echoctf.red/" },
 ];

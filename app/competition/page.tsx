@@ -39,7 +39,7 @@ export default function Competition() {
           intro="Three days in October, during National Cybersecurity Awareness Month: a cyber conference, a job fair, and a 24-hour live Capture the Flag at Kobi's Event Centre, Accra."
           image={HeroPic}
         >
-          <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">Register a Team →</a>
+          <Link href="/gallery" className="btn-primary">See the 2026 Photos →</Link>
           <Link href="/previous-champions" className="btn-ghost !text-white/85 !border-white/30 hover:!border-white/70">Hall of Fame</Link>
         </PageHero>
 
