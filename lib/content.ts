@@ -124,7 +124,7 @@ export const TIMELINE = [
   {
     year: "2026",
     title: "The Black Star Edition, and free training for all",
-    text: "The Black Star Edition took over Kobi's Event Centre, Accra, in October with a conference, a job fair, and a 24-hour final. brCTF also grows from a competition into an NGO, with free hands-on training and Girls in Cybersecurity as our core mission.",
+    text: "The Black Star Edition took over Kobi's Event Centre, Accra, in October with a conference, a job fair, and a 24-hour final, and it was a success. brCTF also grows from a competition into an NGO, with free hands-on training and Girls in Cybersecurity as our core mission.",
   },
 ];
 

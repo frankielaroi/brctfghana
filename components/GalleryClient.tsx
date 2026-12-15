@@ -56,7 +56,7 @@ const galleryByYear = [
   },
   {
     year: "2026",
-    items: Array.from({ length: 16 }, (_, i) => `/events/2026/event-${String(i + 1).padStart(2, "0")}.jpg`),
+    items: Array.from({ length: 27 }, (_, i) => `/events/2026/event-${String(i + 1).padStart(2, "0")}.jpg`),
   },
 ];
 

@@ -22,9 +22,9 @@ export function BrCTFSchema() {
         name: 'brCTF - 4th Annual Capture The Flag Competition',
         description: "Ghana's premier 24-hour cybersecurity competition where cyber talent competes to break the code and capture the flag.",
         image: `${SITE}/og-image.jpg`,
-        startDate: '2026-10-23T09:00:00Z',
-        endDate: '2026-10-25T09:00:00Z',
-        eventStatus: 'https://schema.org/EventScheduled',
+        startDate: '2026-10-22T09:00:00Z',
+        endDate: '2026-10-24T18:00:00Z',
+        eventStatus: 'https://schema.org/EventCompleted',
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         location: {
           '@type': 'Place',

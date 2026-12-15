@@ -178,7 +178,7 @@ export default function Home() {
             </p>
 
             <Link href="/gallery" className="block bg-black/30 border border-white/10 rounded-lg px-5 py-4 mb-7 hover:border-white/30 transition-colors">
-              <span className="block font-display text-[20px] sm:text-[22px] font-bold leading-tight mb-1">brCTF 2026 is done. See the photos.</span>
+              <span className="block font-display text-[20px] sm:text-[22px] font-bold leading-tight mb-1">brCTF 2026 was a success. See the photos.</span>
               <span className="font-mono text-[10px] text-white/50 tracking-[0.1em] uppercase">The Black Star Edition gallery →</span>
             </Link>
 
@@ -460,6 +460,9 @@ export default function Home() {
             </h2>
             <p className="font-serif italic text-[24px] text-ink2 mb-8">
               Three days in October, during National Cybersecurity Awareness Month
+            </p>
+            <p className="text-[16px] text-ink2 leading-[1.65] mb-7">
+              brCTF 2026 brought the community back to Kobi&apos;s Event Centre for a conference, a job fair, and a 24-hour live final, and it was a success. Thank you to every competitor, speaker, volunteer, and partner who made it happen.
             </p>
 
             <dl className="flex flex-col gap-3 text-[15px] text-ink2 leading-[1.6] mb-7">

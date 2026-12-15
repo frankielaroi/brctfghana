@@ -42,7 +42,7 @@ export default function Footer() {
             <div>
               <h4 className="font-mono text-[10px] text-muted tracking-[0.15em] uppercase mb-4">Get Involved</h4>
               <ul className="space-y-2.5">
-                <li><a href="https://brctf.africa/" target="_blank" rel="noopener noreferrer" className="text-[14px] text-muted2 nav-link-hover">Register</a></li>
+                <li><Link href="/gallery" className="text-[14px] text-muted2 nav-link-hover">2026 Gallery</Link></li>
                 <li><Link href="/get-involved" className="text-[14px] text-muted2 nav-link-hover">Join a Training</Link></li>
                 <li><Link href="/partners" className="text-[14px] text-muted2 nav-link-hover">Partners &amp; Sponsors</Link></li>
                 <li><Link href="/get-involved" className="text-[14px] text-muted2 nav-link-hover">Volunteer</Link></li>

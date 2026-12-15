@@ -8,7 +8,7 @@ import PageHero from "@/components/ngo/PageHero";
 import Eyebrow from "@/components/ngo/Eyebrow";
 import CtaBand from "@/components/ngo/CtaBand";
 import RevealObserver from "@/components/ngo/RevealObserver";
-import { EVENT_DAYS, REGISTER_URL, TIMELINE } from "@/lib/content";
+import { EVENT_DAYS, DISCORD_URL, TIMELINE } from "@/lib/content";
 import HeroPic from "@/public/events/2025/event-3.jpg";
 import CrowdPic from "@/public/events/2025/event-2.jpg";
 
@@ -136,9 +136,9 @@ export default function Competition() {
 
         <CtaBand
           title={<>Build your team. Claim your <em className="accent !text-gold">flag.</em></>}
-          text="Registration runs through the brCTF competition platform. New to Capture the Flag? Our free cybersecurity training is the place to start."
+          text="brCTF 2026 is done, and what an edition it was. Ready for the next one? Our free cybersecurity training is the place to start."
           primary={{ label: "Free Cybersecurity Training", href: "/training" }}
-          secondary={{ label: "Register a Team", href: REGISTER_URL, external: true }}
+          secondary={{ label: "Join the Community", href: DISCORD_URL, external: true }}
         />
       </main>
 

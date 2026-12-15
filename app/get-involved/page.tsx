@@ -7,7 +7,7 @@ import PageHero from "@/components/ngo/PageHero";
 import Eyebrow from "@/components/ngo/Eyebrow";
 import InvolveForm from "@/components/ngo/InvolveForm";
 import RevealObserver from "@/components/ngo/RevealObserver";
-import { DISCORD_URL, REGISTER_URL } from "@/lib/content";
+import { DISCORD_URL } from "@/lib/content";
 import HeroPic from "@/public/events/2025/event-5.jpg";
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ const ROLES = [
   { title: "Trainers", text: "Teach a session in your field, from CCTV and satellite installation to cybersecurity." },
   { title: "Mentors", text: "Guide a learner, and especially a girl, through her first steps in technology." },
   { title: "Judges & advisers", text: "Bring your expertise to brCTF as a judge, technical adviser, or challenge author." },
-  { title: "Event crew", text: "Help run registration, logistics, and the three days of brCTF in October." },
+  { title: "Event crew", text: "Help run registration, logistics, and the three days of the next brCTF." },
 ];
 
 export default function GetInvolved() {
@@ -86,7 +86,7 @@ export default function GetInvolved() {
             {[
               { label: "Learn", title: "Browse the free training", href: "/training" },
               { label: "Partner", title: "Fund a cohort or sponsor brCTF", href: "/partners" },
-              { label: "Compete", title: "Register a team for brCTF 2026", href: REGISTER_URL, external: true },
+              { label: "Compete", title: "Join the community for the next brCTF", href: DISCORD_URL, external: true },
             ].map(({ label, title, href, external }, i) => {
               const className = `reveal ${i ? `reveal-delay-${i}` : ""} group flex flex-col justify-between min-h-[200px] rounded-2xl p-8 cursor-none ${i === 1 ? "bg-gold" : "bg-paper border border-line"}`;
               const body = (
