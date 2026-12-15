@@ -6,12 +6,12 @@ import GalleryClient from "@/components/GalleryClient";
 import PageHero from "@/components/ngo/PageHero";
 import CtaBand from "@/components/ngo/CtaBand";
 import RevealObserver from "@/components/ngo/RevealObserver";
-import HeroPic from "@/public/events/2025/event-2.jpg";
+import HeroPic from "@/public/events/2026/event-01.jpg";
 
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Moments from every edition of brCTF: the competition, the conference, and the community behind Ghana's cybersecurity movement, 2023 to 2025.",
+    "Moments from every edition of brCTF: the competition, the conference, and the community behind Ghana's cybersecurity movement, 2023 to 2026.",
 };
 
 export default function Gallery() {
@@ -34,7 +34,7 @@ export default function Gallery() {
 
         <CtaBand
           title={<>Be in next year&apos;s <em className="accent !text-gold">photos.</em></>}
-          text="Join a free training, volunteer at brCTF 2026, or bring your team to the arena in October."
+          text="Join a free training, volunteer with us, or bring your team to the arena next October."
           primary={{ label: "Get Involved", href: "/get-involved" }}
           secondary={{ label: "Free Training", href: "/training" }}
         />

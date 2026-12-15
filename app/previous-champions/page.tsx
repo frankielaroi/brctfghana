@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/ngo/PageHero";
 import Eyebrow from "@/components/ngo/Eyebrow";
 import CtaBand from "@/components/ngo/CtaBand";
 import RevealObserver from "@/components/ngo/RevealObserver";
-import { CHAMPIONS_BY_YEAR, REGISTER_URL } from "@/lib/content";
+import { CHAMPIONS_BY_YEAR, DISCORD_URL } from "@/lib/content";
 import HeroPic from "@/public/events/2025/first.jpg";
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export default function PreviousChampions() {
           intro="Every year, teams who qualified online and learned together stand on the stage together. These are the podium teams from every edition of brCTF."
           image={HeroPic}
         >
-          <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">Register for 2026 →</a>
+          <Link href="/gallery" className="btn-primary">See the 2026 Photos →</Link>
         </PageHero>
 
         {CHAMPIONS_BY_YEAR.map((yearData, y) => (
@@ -73,9 +74,9 @@ export default function PreviousChampions() {
         <div className="pt-[80px] lg:pt-[110px]">
           <CtaBand
             title={<>Your team could be <em className="accent !text-gold">next.</em></>}
-            text="Build a team of four and register for brCTF 2026. New to Capture the Flag? Start with our free cybersecurity training."
+            text="Build a team of four and get ready for the next brCTF. New to Capture the Flag? Start with our free cybersecurity training."
             primary={{ label: "Free Training", href: "/training" }}
-            secondary={{ label: "Register a Team", href: REGISTER_URL, external: true }}
+            secondary={{ label: "Join the Community", href: DISCORD_URL, external: true }}
           />
         </div>
       </main>

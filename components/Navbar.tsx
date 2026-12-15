@@ -6,7 +6,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, X } from "lucide-react";
 
-const REGISTER_URL = "https://brctf.africa/";
 const DISCORD_URL = "https://discord.gg/CdcXNSmcNv";
 const EMAIL = "info@brctfghana.com";
 
@@ -50,7 +49,7 @@ const NAV: NavGroup[] = [
       { name: "Volunteer & mentor", href: "/get-involved" },
       { name: "Partner with us", href: "/partners" },
       { name: "Join the community", href: DISCORD_URL, external: true },
-      { name: "Register a team", href: REGISTER_URL, external: true },
+      { name: "brCTF 2026 gallery", href: "/gallery" },
     ],
   },
   { name: "Contact", href: "/contact" },

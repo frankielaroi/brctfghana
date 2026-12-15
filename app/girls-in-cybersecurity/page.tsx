@@ -39,6 +39,15 @@ const WHAT_WE_DO = [
   },
 ];
 
+const GIRLS_PHOTOS = [
+  { src: "/events/2026/girls-1.jpg", alt: "A young woman speaking into a microphone at her laptop during the brCTF 2026 competition." },
+  { src: "/events/2026/girls-2.jpg", alt: "A participant in a cap and glasses asking a question with a microphone at brCTF 2026." },
+  { src: "/events/2026/girls-3.jpg", alt: "A woman smiling in the audience at the brCTF 2026 conference." },
+  { src: "/events/2026/girls-4.jpg", alt: "A competitor focused on her laptop, covered in stickers, at brCTF 2026." },
+  { src: "/events/2026/girls-5.jpg", alt: "A woman in a yellow top listening during the brCTF 2026 conference." },
+  { src: "/events/2026/girls-6.jpg", alt: "A competitor with braided hair watching the action at brCTF 2026." },
+];
+
 const HELP = [
   { title: "Sponsor a girl's place", text: "Fund training places, equipment, or transport so more girls can take part." },
   { title: "Become a mentor", text: "Give an hour a month to guide a learner through her first steps in technology." },
@@ -140,6 +149,32 @@ export default function GirlsInCybersecurity() {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* IN THE ROOM */}
+        <section className="px-8 lg:px-[60px] pb-[80px] lg:pb-[120px]">
+          <div className="max-w-[1200px] mx-auto">
+            <div className="reveal mb-10 max-w-[720px]">
+              <Eyebrow>In the room</Eyebrow>
+              <h2 className="font-display text-[clamp(34px,4.6vw,56px)] font-extrabold tracking-[-.03em] leading-none">
+                Girls at brCTF <em className="accent">2026.</em>
+              </h2>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+              {GIRLS_PHOTOS.map(({ src, alt }, i) => (
+                <div key={src} className={`reveal ${i % 3 ? `reveal-delay-${i % 3}` : ""} group relative overflow-hidden rounded-2xl bg-ink aspect-[3/4]`}>
+                  <Image
+                    src={src}
+                    alt={alt}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    sizes="(max-width: 1024px) 50vw, 33vw"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
             </div>
           </div>
         </section>

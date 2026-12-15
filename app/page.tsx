@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { useCountdown } from "@/hooks/useCountdown";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -19,19 +18,19 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import HeroPic from "@/public/events/2025/event-1.jpg";
-import FinalsPic from "@/public/events/2025/event-3.jpg";
+import HeroPic from "@/public/events/2026/event-01.jpg";
+import FinalsPic from "@/public/events/2026/event-06.jpg";
 import WomenInTech from "@/public/IMG_1610.jpg";
 import Sponsors from "@/components/sponsors";
 import { WebSiteSchema } from "@/app/schema";
 import InvolveForm from "@/components/ngo/InvolveForm";
-import { REGISTER_URL, GIRLS_PILLARS, TRAININGS, STORY, EVENT_DAYS, VALUES, OBJECTIVES } from "@/lib/content";
+import { GIRLS_PILLARS, TRAININGS, STORY, EVENT_DAYS, VALUES, OBJECTIVES } from "@/lib/content";
 
 
 const HERO_FACTS = [
   { icon: BadgeCheck, badge: "100%", label: "Free training, no fees" },
   { icon: Sparkles, badge: "Girls", label: "In Cybersecurity, our core mission" },
-  { icon: CalendarDays, badge: "22–24 Oct", label: "brCTF 2026 finals, Accra" },
+  { icon: CalendarDays, badge: "22–24 Oct", label: "brCTF 2026, The Black Star Edition, Accra" },
   { icon: Users, badge: "15", label: "Teams in the 2025 finals" },
 ];
 
@@ -96,9 +95,6 @@ function Eyebrow({ children, onDark = false }: { children: React.ReactNode; onDa
 }
 
 export default function Home() {
-  // Finals. "Z" pins this to GMT so the count is the same for every visitor.
-  const countdown = useCountdown(new Date("2026-10-22T09:00:00Z"));
-
   const [activeValue, setActiveValue] = useState(0);
 
   useEffect(() => {
@@ -178,22 +174,13 @@ export default function Home() {
 
           <div className="bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-2xl p-7 sm:p-9 opacity-0 animate-[fadeUp_0.8s_1s_forwards]">
             <p className="font-mono text-[10px] text-gold tracking-[0.18em] uppercase mb-4">
-              brCTF 2026 finals begin in
+              Just wrapped · October 2026
             </p>
 
-            <div className="flex gap-3 sm:gap-4 mb-7">
-              {[
-                { value: countdown.days, label: "Days" },
-                { value: countdown.hours, label: "Hours" },
-                { value: countdown.minutes, label: "Mins" },
-                { value: countdown.seconds, label: "Secs" },
-              ].map((unit) => (
-                <div key={unit.label} className="flex-1 bg-black/30 border border-white/10 rounded-lg py-3 flex flex-col items-center gap-1.5">
-                  <span className="font-mono text-[26px] sm:text-[32px] font-semibold leading-none">{unit.value}</span>
-                  <span className="font-mono text-[9px] text-white/50 tracking-[0.1em] uppercase">{unit.label}</span>
-                </div>
-              ))}
-            </div>
+            <Link href="/gallery" className="block bg-black/30 border border-white/10 rounded-lg px-5 py-4 mb-7 hover:border-white/30 transition-colors">
+              <span className="block font-display text-[20px] sm:text-[22px] font-bold leading-tight mb-1">brCTF 2026 was a success. See the photos.</span>
+              <span className="font-mono text-[10px] text-white/50 tracking-[0.1em] uppercase">The Black Star Edition gallery →</span>
+            </Link>
 
             <h2 className="font-display text-[24px] sm:text-[28px] font-bold leading-[1.2] tracking-[-.02em] mb-7">
               Training that costs nothing. A future that&apos;s priceless.
@@ -456,23 +443,26 @@ export default function Home() {
           <div className="reveal relative aspect-[4/3] rounded-2xl overflow-hidden shadow-[0_30px_80px_-30px_rgba(23,19,15,0.45)]">
             <Image
               src={FinalsPic}
-              alt="The 2025 brCTF winning team shaking hands with an organiser as they receive their trophy."
+              alt="The brCTF 2026 stage at Kobi's Event Centre, with the Break the Code 2026 backdrop."
               fill
               className="object-cover settle"
               sizes="(max-width: 1024px) 100vw, 50vw"
               loading="lazy"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-            <p className="absolute bottom-6 left-6 font-mono text-[10px] text-white/80 tracking-[0.1em] uppercase">brCTF 2025 Finals</p>
+            <p className="absolute bottom-6 left-6 font-mono text-[10px] text-white/80 tracking-[0.1em] uppercase">brCTF 2026 · Kobi&apos;s Event Centre</p>
           </div>
 
           <div className="reveal reveal-delay-1">
-            <Eyebrow>Our flagship event</Eyebrow>
+            <Eyebrow>Our latest edition</Eyebrow>
             <h2 className="font-display text-[clamp(34px,4.5vw,54px)] font-extrabold tracking-[-.03em] leading-[1.02] mb-4">
               brCTF 2026: The <em className="accent">Black Star</em> Edition
             </h2>
             <p className="font-serif italic text-[24px] text-ink2 mb-8">
               Three days in October, during National Cybersecurity Awareness Month
+            </p>
+            <p className="text-[16px] text-ink2 leading-[1.65] mb-7">
+              brCTF 2026 brought the community back to Kobi&apos;s Event Centre for a conference, a job fair, and a 24-hour live final, and it was a success. Thank you to every competitor, speaker, volunteer, and partner who made it happen.
             </p>
 
             <dl className="flex flex-col gap-3 text-[15px] text-ink2 leading-[1.6] mb-7">
@@ -491,9 +481,9 @@ export default function Home() {
             </ol>
 
             <div className="flex flex-wrap gap-4">
-              <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                Register Now →
-              </a>
+              <Link href="/gallery" className="btn-primary">
+                See the 2026 Photos →
+              </Link>
               <Link href="/competition" className="btn-outline">About the Competition</Link>
             </div>
           </div>
